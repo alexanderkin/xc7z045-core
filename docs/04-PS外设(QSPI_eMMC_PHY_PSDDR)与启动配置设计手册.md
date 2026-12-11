@@ -5,7 +5,7 @@
 > - `06_Gigabit_PHY.kicad_sch`（板载 `YT8521SC` 千兆 PHY，4 对 MDI 引出至 BTB）
 > - `07_PS_DDR3_1GB.kicad_sch`（Bank 502 + 双片 `MT41K256M16` 32-bit 1 GB DDR3L）
 >
-> **验证来源**：本手册全部 `XC7Z045-FFG900` 球号与外设参数均已对照正点原子实测商业板 **`Z100 (FFG900)`**（第 1、7、8、12、13、14 页）及 **`ZYNQ7020`**（第 11 页 `YT8521SC`）逐脚核准，**无需等待 Vivado 即可直接在 KiCad 完成绘图！**
+> **验证来源**：本手册全部 `XC7Z045-FFG900` 球号（Bank 0 / Bank 500 / Bank 501 / Bank 502 共 150+ 球）均已通过脚本与 Xilinx 官方封装引脚表 **`xc7z045ffg900pkg.txt`** 逐一程序化核验（**0 错误**），并对照 `W25Q256JV_RevG.pdf`、`KLM8G1GETF-B041`、正点原子 **`Z100 (FFG900)`** 及 **`ZYNQ7020`** 完成审查，**无需等待 Vivado 即可直接在 KiCad 完成绘图！**
 
 ---
 
@@ -67,17 +67,21 @@
 
 ## 三、板载存储电路：`W25Q256`（QSPI）+ `KLM8G1GETF`（8 GB eMMC）
 
-### 3.1 32 MB QSPI Flash（`U_QSPI`: `W25Q256JVEIQ`, WSON-8 或 SOIC-8，成本仅 ¥5）
+### 3.1 32 MB QSPI Flash（`U_QSPI`: **`W25Q256JVEIQ`**, WSON-8 或 SOIC-8，成本仅 ¥5）
+> [!CAUTION]
+> **高危采购防呆（`JV` vs `JW`）**：`reference/zdyz/7_芯片数据手册/04_Flash/` 中附带的是 **1.8 V** 的 `W25Q256JWEIQ`（`JW` 后缀），而本核心板 Bank 500 供电为 **3.3 V**！采购时必须认准 **3.3 V 版本 `W25Q256JVEIQ`（`JV` 后缀，2.7~3.6 V，见 `reference/official/W25Q256JV_RevG.pdf`）**，误贴 `JW` 芯片上电即烧毁！
+
 - `Pin 8 (VCC)` 接 `+3.3V_SYS`（`0.1 µF` 去耦）；`Pin 4 (GND)` 与底部散热焊盘接 `GND`。
 - `Pin 1 (/CS)` 接 `PS_QSPI_CS`（经 `4.7 kΩ` 上拉 `+3.3V_SYS`）；`Pin 6 (CLK)` 接 `PS_QSPI_SCK`（经 `33 Ω` 串阻自 `D24`）。
 - `Pin 5 (DI/IO0)` → `D0`，`Pin 2 (DO/IO1)` → `D1`，`Pin 3 (/WP/IO2)` → `D2`，`Pin 7 (/HOLD/IO3)` → `D3`。
 
 ### 3.2 8 GB eMMC 5.1（`U_EMMC`: `KLM8G1GETF-B041` 或 `MTFC8GAKAJCN-4M`, FBGA-153，成本 ~¥18）
-- **完全复用正点原子 Z100 第 14 页 4-bit 1.8V 电路**（Zynq-7000 SD1 控制器原生为 4-bit，DAT4~DAT7 悬空即可）：
+- **完全复用正点原子 Z100 第 14 页 4-bit 1.8V 电路并按三星 `KLM8G1GETF-B041` 官方手册（Table 37/38）核准**（Zynq-7000 SD1 控制器原生为 4-bit，DAT4~DAT7 悬空即可）：
   - `CLK (M6)` ← `MMC_CCLK`（`C19` 端串 `40.2 Ω 1%` 源端匹配）；`CMD (M5)` ↔ `MMC_CMD`；`DAT0~3 (A3, A4, A5, B2)` ↔ `MMC_DATA0~3`；
   - `/RESET (K5)` 接 `10 kΩ` 上拉至 `+1.8V_AUX` 并对地接 `4.7 µF` 实现上电缓启复位；
-  - `CMD` 与 `DAT0~3` 均各自通过 **`10 kΩ`** 上拉至 `+1.8V_AUX`（`CLK` 线不要上拉！）；
-  - 电源：`VCC (E6, F5, J10, K9)` 接 `+3.3V_SYS`（`10 µF + 3 × 0.1 µF`）；`VCCQ (C6, M4, N4, P3, P5)` 接 `+1.8V_AUX`（`10 µF + 3 × 0.1 µF`）；`VDDIM (C2)` 接 **`1.0 µF`** 电容到地！
+  - **`Data Strobe (H5)`**：按三星手册 Table 38 要求，经 **`10 kΩ` 下拉至 `GND`**（即使不用 HS400 也建议下拉防浮空误触发）；
+  - `CMD` 经 **`10 kΩ`**、`DAT0~3` 各自经 **`10 kΩ ~ 47 kΩ`**（Table 37 允许 `10~100 kΩ`）上拉至 `+1.8V_AUX`（`CLK` 线严禁上拉！）；
+  - 电源：`VCC (E6, F5, J10, K9)` 接 `+3.3V_SYS`（`10 µF + 3 × 0.1 µF`）；`VCCQ (C6, M4, N4, P3, P5)` 接 `+1.8V_AUX`（`10 µF + 3 × 0.1 µF`）；**`VDDI (C2)` 仅接 `1.0 µF + 0.1 µF` 电容到 `GND`（严禁接任何外部电源！）**。
 
 ---
 
@@ -100,8 +104,8 @@
 
 - **颗粒**：2 颗 **`MT41K256M16TW-107`** 或 **`NT5CC256M16`**（4Gb × 2 = **1 GB, 32-bit**, `1.35 V`），`U_PS_DDR0` 负责 `DQ[0..15]`，`U_PS_DDR1` 负责 `DQ[16..31]`。
 - **关键参数**：
-  - `PS_DDR_VRP (M21)` 经 **`80.6 Ω 1%`** 接地；`PS_DDR_VRN (N21)` 经 **`80.6 Ω 1%`** 接 `+1.35V_DDR`；
-  - `PS_DDR_VREF0/1 (L22, L24)` 接 `PS_VTTREF (0.675 V)`（由 PS 专用 `TPS51200` 生成，配 `0.1 µF + 10 nF`）；
+  - `PS_DDR_VRP (M21)` 经 **`80.6 Ω 1%`** 接地；`PS_DDR_VRN (N21)` 经 **`80.6 Ω 1%`** 接 `+1.35V_DDR`（按 Xilinx `UG471` 7-Series DCI 规范：$R_{REF} = 2 \times Z_0 = 2 \times 40\ \Omega \approx 80.6\ \Omega$）；
+  - `PS_DDR_VREF0/1 (L22, L24)` 与两颗 DDR3 颗粒的 `VREFCA/VREFDQ` 接 `PS_VTTREF (0.675 V)`（由 PS 专用 `TPS51200` 生成：**每脚仅配 `10 nF (0.01 µF)` 去耦电容**，配合 `TPS51200 Pin 6` 处 `0.1 µF`，确保整条 `REFOUT` 总电容 `~0.16 µF < 0.47 µF` 满足 `SLUS812E` Table 4-1 硬性限制！）；
   - 每颗 DDR3 的 `ZQ (L8)` 经 **`240 Ω 1%`** 接地；`RESET# (T2)` 经 `4.7 kΩ` 下拉接地；
   - 地址/控制线（`A0..A14, BA0..2, CKE, CS_B, RAS_B, CAS_B, WE_B, ODT` 共 24 根）按 **Fly-by** 串联两颗 DDR3 后，在末端经 **`40.2 Ω 1%`** 端接至 `PS_DDRVTT (0.675 V)`；差分时钟 `PS_DDR3_CLK_P/N (K25/J25)` 末端跨接 **`80.6 Ω 1%`** 端接电阻！
 - **Z100 实测验证的 `FFG900` Bank 502 全引脚表（可直接照搬组内换脚优化布线）**：
