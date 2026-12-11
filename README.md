@@ -13,7 +13,7 @@
   - 双路电源仲裁：双 `LM74800-Q1` + 4×40V/60V 背靠背 MOSFET，底板 12V（最高 10A）绝对优先接管 + 14.15V OVP（严守 `TPS53355` 15V 上限）+ 零倒灌
 - **8 轨官方合规高性价比电源树（总 BOM ~¥79）**：`TPS53355` (30A 核电) + `SY8388ARHC`×3 (8A) + `TPS62130ARGTR`×3 (`+2.0V VCCAUX_IO` & GTX 低噪 π 滤波轨，0.1% 反馈满足 `DS191` ±2.5%) + `TPS51200`×2 + `TPS70933DBVR` (30V 常开辅电) + 严格 PG 硬件链式上电时序
 - **扩展引出**：**4 × `FX10A-144`（576 Pin）** 引出完整 Bank 35 HP (50 IO, 1.8V) + Bank 9~13 HR (212 IO, 含 VADJ) + 全部 16 路 GTX + PHY MDI + PS USB0/SD0/I2C + 底板 12V×16 脚
-- **EDA 与 PCB**：**KiCad 8/9** + **12 层沉金盘中孔（VIPPO）**
+- **EDA 与 PCB**：**KiCad 10** + **12 层沉金盘中孔（VIPPO）**
 
 ## 文档目录导航
 - [XC7Z045_FFG900I核心板立项文档.md](XC7Z045_FFG900I核心板立项文档.md) — 项目定位、UG865 资源总览与总体架构
@@ -25,7 +25,7 @@
 - [docs/05-PL_2GB_DDR3引脚与4x144P_BTB规划手册.md](docs/05-PL_2GB_DDR3引脚与4x144P_BTB规划手册.md) — Bank 33/34 PL 2GB DDR3L MIG 候选引脚表、16 路 GTX 校准、4×`FX10A-144` 分配与最终 BOM（~¥1,901）
 - [docs/06-官方数据手册合规性审查报告.md](docs/06-官方数据手册合规性审查报告.md) — 全板官方 Datasheet 与 `xc7z045ffg900pkg.txt` 逐项合规审查结论与 11 项高危缺陷修复记录
 
-## 后续目录规划
-- `hardware/` — KiCad 8/9 原理图、PCB、自定义封装库与 Gerber 生产包
-- `fpga/` — Vivado `xc7z045ffg900-2` MIG 校验工程、PS 配置与 Bring-up 测试工程
-- `reference/` — 外部参考原理图与官方 Datasheet
+## 目录结构与当前状态
+- `hardware/` — **KiCad 10 原理图已完成（ERC 0 错误 / 0 警告，独立网表审计 100% 通过）**：含根页 + 12 张模块化子图（`XC7Z045_CoreBoard.kicad_pro`）、68 器件符号库（含 900 球 19 单元 `XC7Z045-2FFG900I`）、13 个专用封装库、BOM 清单与 13 页 PDF 预览
+- `fpga/` — 待建：Vivado `xc7z045ffg900-2` MIG 校验工程、PS 配置与 Bring-up 测试工程
+- `reference/` — 外部参考原理图与官方 Datasheet（含 `xc7z045ffg900pkg.txt` 等 13 份官方资料）

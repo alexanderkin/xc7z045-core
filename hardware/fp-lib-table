@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "XC7Z045_FP")(type "KiCad")(uri "${KIPRJMOD}/libs/XC7Z045_CoreBoard.pretty")(options "")(descr "XC7Z045-2FFG900I CoreBoard LCSC Verified Footprints"))
+)
