@@ -1,0 +1,41 @@
+# KiCad temporary & backup files
+*-backups/
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+*.lck
+~*.lck
+fp-info-cache
+_autosave-*
+*.000
+*.bck
+*.dcm.bak
+*.net
+*.xml
+*-cache.lib
+*.dsn
+*.ses
+
+# Vivado / Vitis build artifacts
+*.jou
+*.log
+*.str
+*.dmp
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/sources_1/bd/*/hdl/
+.metadata/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*.tmp
