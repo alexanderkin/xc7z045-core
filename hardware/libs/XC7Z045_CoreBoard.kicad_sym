@@ -1240,24 +1240,6 @@
 		)
 		(symbol "CH224K_1_1"
 			(pin power_in line
-				(at -11.43 -7.62 0)
-				(length 2.54)
-				(name "GND_EP"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "0"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin power_in line
 				(at -11.43 5.08 0)
 				(length 2.54)
 				(name "VDD"
@@ -1437,6 +1419,24 @@
 					)
 				)
 			)
+			(pin power_in line
+				(at -11.43 -7.62 0)
+				(length 2.54)
+				(name "GND_EP"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -1587,7 +1587,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2"
+		(property "Footprint" "XC7Z045_FP:Murata_DLW21HN_2012"
 			(at 0 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1653,9 +1653,9 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 0 180)
+				(at -7.62 -2.54 0)
 				(length 2.54)
-				(name "L1_OUT"
+				(name "L2_IN"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -1689,9 +1689,9 @@
 				)
 			)
 			(pin passive line
-				(at -7.62 -2.54 0)
+				(at 7.62 0 180)
 				(length 2.54)
-				(name "L2_IN"
+				(name "L1_OUT"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -2309,11 +2309,7 @@
 		(embedded_fonts no)
 	)
 	(symbol "D_Zener"
-		(pin_numbers
-			(hide yes)
-		)
 		(pin_names
-			(offset 0)
 			(hide yes)
 		)
 		(exclude_from_sim no)
@@ -2404,9 +2400,9 @@
 		)
 		(symbol "D_Zener_1_1"
 			(pin passive line
-				(at 0 3.81 270)
+				(at 0 -3.81 90)
 				(length 2.54)
-				(name "K"
+				(name "A"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -2421,10 +2417,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -3.81 90)
+			(pin no_connect line
+				(at 3.81 0 180)
 				(length 2.54)
-				(name "A"
+				(name "NC"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -2432,6 +2428,24 @@
 					)
 				)
 				(number "2"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "3"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -7035,7 +7049,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -10.16 27.94 0)
+			(at -10.16 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7046,7 +7060,7 @@
 			)
 		)
 		(property "Value" "KLM8G1GETF-B041"
-			(at 10.16 27.94 0)
+			(at 10.16 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7057,7 +7071,7 @@
 			)
 		)
 		(property "Footprint" "XC7Z045_FP:FBGA-153_eMMC_11.5x13mm"
-			(at 0 -29.21 0)
+			(at 0 -31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -7068,7 +7082,7 @@
 			)
 		)
 		(property "Datasheet" "reference/zdyz/KLM8G1GETF-B041"
-			(at 0 -31.75 0)
+			(at 0 -34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -7091,8 +7105,8 @@
 		)
 		(symbol "KLM8G1GETF-B041_0_1"
 			(rectangle
-				(start -10.16 25.4)
-				(end 10.16 -25.4)
+				(start -10.16 27.94)
+				(end 10.16 -27.94)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -7150,6 +7164,24 @@
 					)
 				)
 				(number "A5"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "A6"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -7284,7 +7316,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 10.16 180)
+				(at 12.7 15.24 180)
 				(length 2.54)
 				(name "VCCQ"
 					(effects
@@ -7302,7 +7334,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 20.32 180)
+				(at 12.7 25.4 180)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -7338,7 +7370,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 17.78 180)
+				(at 12.7 22.86 180)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -7410,7 +7442,25 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 15.24 180)
+				(at 12.7 0 180)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "J5"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 12.7 20.32 180)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -7464,7 +7514,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 12.7 180)
+				(at 12.7 17.78 180)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -7482,7 +7532,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 7.62 180)
+				(at 12.7 12.7 180)
 				(length 2.54)
 				(name "VCCQ"
 					(effects
@@ -7554,7 +7604,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 5.08 180)
+				(at 12.7 10.16 180)
 				(length 2.54)
 				(name "VCCQ"
 					(effects
@@ -7590,7 +7640,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 2.54 180)
+				(at 12.7 7.62 180)
 				(length 2.54)
 				(name "VCCQ"
 					(effects
@@ -7626,7 +7676,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 0 180)
+				(at 12.7 5.08 180)
 				(length 2.54)
 				(name "VCCQ"
 					(effects
@@ -12636,6 +12686,122 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "PHY_DVDD_RGMII"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PHY_DVDD_RGMII"
+			(at 0 3.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PHY_DVDD_RGMII_0_1"
+			(polyline
+				(pts
+					(xy -0.76 1.27) (xy 0 2.54) (xy 0.76 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "PHY_DVDD_RGMII_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name "PHY_DVDD_RGMII"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "PHY_VDDL"
 		(power global)
 		(pin_numbers
@@ -13522,7 +13688,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "Q"
-			(at -5.08 10.16 0)
+			(at -5.08 7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13533,7 +13699,7 @@
 			)
 		)
 		(property "Value" "CSD18532Q5B"
-			(at 5.08 10.16 0)
+			(at 5.08 7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13544,7 +13710,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
-			(at 0 -11.43 0)
+			(at 0 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13555,7 +13721,7 @@
 			)
 		)
 		(property "Datasheet" "TI CSD18532Q5B 60V 100A"
-			(at 0 -13.97 0)
+			(at 0 -11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13578,8 +13744,8 @@
 		)
 		(symbol "Q_NMOS_PWR_DFN5x6_0_1"
 			(rectangle
-				(start -5.08 7.62)
-				(end 5.08 -7.62)
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -13645,7 +13811,7 @@
 				)
 			)
 			(pin input line
-				(at 0 -10.16 90)
+				(at 0 -7.62 90)
 				(length 2.54)
 				(name "G"
 					(effects
@@ -13663,42 +13829,6 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 5.08 180)
-				(length 2.54)
-				(name "D"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 2.54 180)
-				(length 2.54)
-				(name "D"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
 				(at 7.62 0 180)
 				(length 2.54)
 				(name "D"
@@ -13708,25 +13838,7 @@
 						)
 					)
 				)
-				(number "7"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -2.54 180)
-				(length 2.54)
-				(name "D"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "8"
+				(number "5"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -16620,6 +16732,42 @@
 		)
 		(symbol "USB_C_Receptacle_16P_1_1"
 			(pin passive line
+				(at -10.16 -5.08 0)
+				(length 2.54)
+				(name "SHIELD_L"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -7.62 0)
+				(length 2.54)
+				(name "SHIELD_R"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+			(pin passive line
 				(at -10.16 0 0)
 				(length 2.54)
 				(name "GND"
@@ -16629,7 +16777,7 @@
 						)
 					)
 				)
-				(number "A1"
+				(number "A1B12"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -16638,7 +16786,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 10.16 0)
+				(at -10.16 5.08 0)
 				(length 2.54)
 				(name "VBUS"
 					(effects
@@ -16647,7 +16795,7 @@
 						)
 					)
 				)
-				(number "A4"
+				(number "A4B9"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -16728,42 +16876,6 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "VBUS"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "A9"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "A12"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 2.54)
 				(name "GND"
@@ -16773,7 +16885,7 @@
 						)
 					)
 				)
-				(number "B1"
+				(number "B1A12"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -16782,7 +16894,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 7.62 0)
+				(at -10.16 2.54 0)
 				(length 2.54)
 				(name "VBUS"
 					(effects
@@ -16791,7 +16903,7 @@
 						)
 					)
 				)
-				(number "B4"
+				(number "B4A9"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -16864,60 +16976,6 @@
 					)
 				)
 				(number "B8"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "VBUS"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "B9"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -10.16 -7.62 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "B12"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -10.16 -10.16 0)
-				(length 2.54)
-				(name "SHIELD"
-					(effects
-						(font
-							(size 1.143 1.143)
-						)
-					)
-				)
-				(number "S1"
 					(effects
 						(font
 							(size 1.143 1.143)
@@ -35595,7 +35653,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at 16.51 -7.62 180)
 				(length 2.54)
 				(name "DVDD_RGMII"

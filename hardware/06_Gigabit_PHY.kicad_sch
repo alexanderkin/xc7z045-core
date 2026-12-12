@@ -816,6 +816,122 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "XC7Z045_Lib:PHY_DVDD_RGMII"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PHY_DVDD_RGMII"
+			(at 0 3.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PHY_DVDD_RGMII_0_1"
+			(polyline
+				(pts
+					(xy -0.76 1.27) (xy 0 2.54) (xy 0.76 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "PHY_DVDD_RGMII_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name "PHY_DVDD_RGMII"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.143 1.143)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "XC7Z045_Lib:PHY_VDDL"
 		(power global)
 		(pin_numbers
@@ -1739,7 +1855,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at 16.51 -7.62 180)
 				(length 2.54)
 				(name "DVDD_RGMII"
@@ -2259,11 +2375,11 @@
   (no_connect (at 219.71 127) (uuid "08a62b28-3b58-56c8-866f-aa5844d4c257"))
   (no_connect (at 219.71 129.54) (uuid "4cf9637d-c1fc-5da2-8fbe-0a4247e34f92"))
   (no_connect (at 219.71 132.08) (uuid "b5f7c46a-65eb-5692-b868-90c3440a8746"))
-  (symbol (lib_id "XC7Z045_Lib:+1.8V_AUX") (at 229.87 134.62 270) (unit 1)
+  (symbol (lib_id "XC7Z045_Lib:PHY_DVDD_RGMII") (at 229.87 134.62 270) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "f6676374-5674-56fb-a85e-82e86cf7c072")
     (property "Reference" "#PWR07003" (at 229.87 138.43 0) (hide yes) (effects (font (size 1.27 1.27))))
-    (property "Value" "+1.8V_AUX" (at 229.87 131.064 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PHY_DVDD_RGMII" (at 229.87 131.064 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 229.87 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 229.87 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "912ebefb-a87f-53c9-9f99-8ec0a57000d4"))
@@ -2408,12 +2524,12 @@
     (pin "1" (uuid "c72663cf-065f-508c-bfba-4a51389b3aa1"))
     (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/502ae41b-3a54-5abc-91c7-d41c5e2e28c0" (reference "#PWR07011") (unit 1))))
   )
-  (text "HARDWARE STRAPS: PHYAD=001, RGMII 1.8V (CFG_LDO[1:0]=00), MDIO PU" (exclude_from_sim no) (at 25.4 210.82 0) (effects (font (size 1.45 1.45) bold) (justify left)) (uuid "35eb0cb7-81d6-5e64-b2d6-6a80451e1d34"))
+  (text "HARDWARE STRAPS: PHYAD=001, RGMII 1.8V Int LDO (CFG_LDO=10), 2.2k PD overrides Zynq 1.8V MIO PU (<=220uA)" (exclude_from_sim no) (at 25.4 210.82 0) (effects (font (size 1.4 1.4) bold) (justify left)) (uuid "35eb0cb7-81d6-5e64-b2d6-6a80451e1d34"))
   (symbol (lib_id "XC7Z045_Lib:R") (at 33.02 236.22 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "6e4580ea-5168-526e-94ee-b333edc2baaa")
     (property "Reference" "R603" (at 35.56 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 35.56 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 35.56 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 33.02 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 33.02 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "d2599958-6e54-5ac8-a421-67f7f7710aef"))
@@ -2457,7 +2573,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "39d2d1ad-8854-5ce7-ac5f-d5437e49ecfe")
     (property "Reference" "R605" (at 86.36 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 86.36 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 86.36 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 83.82 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 83.82 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "e2ad0c6b-0433-5d91-8707-0257176ef24c"))
@@ -2479,7 +2595,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "f0948efd-4e3e-561b-a609-0e37caeed36c")
     (property "Reference" "R606" (at 111.76 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 111.76 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 111.76 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 109.22 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 109.22 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "87193bf5-fe2b-54a8-927a-546ffa651343"))
@@ -2530,11 +2646,11 @@
     (pin "2" (uuid "e24758f9-a7aa-5118-a5de-db085ab08cee"))
     (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/502ae41b-3a54-5abc-91c7-d41c5e2e28c0" (reference "R608") (unit 1))))
   )
-  (symbol (lib_id "XC7Z045_Lib:GND") (at 160.02 242.57 0) (unit 1)
+  (symbol (lib_id "XC7Z045_Lib:+3.3V_SYS") (at 160.02 242.57 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "4b6e9ed9-57d3-56df-b0c4-36a78a1dd94e")
     (property "Reference" "#PWR07017" (at 160.02 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
-    (property "Value" "GND" (at 160.02 246.38 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "+3.3V_SYS" (at 160.02 239.014 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 160.02 242.57 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 160.02 242.57 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "47c6cfeb-e72f-5161-89cf-747fdc6b0506"))
@@ -2545,7 +2661,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "3f2a36f9-159f-57d1-9258-cb3506471d7c")
     (property "Reference" "R609" (at 187.96 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 187.96 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 187.96 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 185.42 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 185.42 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "589b3e36-01e8-53d0-a933-33b98d06f3f3"))
@@ -2567,7 +2683,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "ed5367f3-523b-584e-8815-7c5793a20d99")
     (property "Reference" "R610" (at 213.36 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 213.36 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 213.36 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 210.82 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 210.82 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "1e97c429-24a8-5724-9f4f-313e2f8be265"))
@@ -2589,7 +2705,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "f361c93b-e4ab-5e26-8d33-e730de1b519b")
     (property "Reference" "R611" (at 238.76 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 238.76 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 238.76 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 236.22 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 236.22 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "d1bb36dc-efeb-5d09-8ce1-0e82d199cb89"))
@@ -2611,7 +2727,7 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "cff67372-a064-5973-8fde-aa641734b045")
     (property "Reference" "R612" (at 264.16 234.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "4.7k" (at 264.16 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k" (at 264.16 237.49 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 261.62 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 261.62 236.22 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "fd22294f-89fe-5cac-a34d-2fc9b4d5de32"))
@@ -2635,7 +2751,7 @@
     (uuid "df1fb61c-c015-5932-a3b0-037f31d2e38f")
     (property "Reference" "C603" (at 307.34 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uF" (at 307.34 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 304.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 304.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "d214f143-e971-53b2-b0fa-7b0239cdc77f"))
     (pin "2" (uuid "dfcdac33-2224-52af-889f-403428516ea5"))
@@ -2694,13 +2810,13 @@
     (pin "1" (uuid "6a616a2c-43bf-5c1f-85f0-822f0f188c99"))
     (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/502ae41b-3a54-5abc-91c7-d41c5e2e28c0" (reference "#PWR07023") (unit 1))))
   )
-  (text "DVDD_RGMII (1.8V)" (exclude_from_sim no) (at 304.8 88.9 0) (effects (font (size 1.5 1.5) bold) (justify left)) (uuid "e050c761-6bf2-5176-96b2-102dc9d7d7ff"))
+  (text "PHY_DVDD_RGMII (Int 1.8V LDO)" (exclude_from_sim no) (at 304.8 88.9 0) (effects (font (size 1.5 1.5) bold) (justify left)) (uuid "e050c761-6bf2-5176-96b2-102dc9d7d7ff"))
   (symbol (lib_id "XC7Z045_Lib:C") (at 304.8 96.52 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "6d9530fb-fae8-5bfe-ae4c-631e4278e66d")
     (property "Reference" "C607" (at 307.34 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "4.7uF" (at 307.34 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 304.8 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.8 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 304.8 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "0e2405a9-151f-5cb9-aafc-c3be72853495"))
     (pin "2" (uuid "ff1fd412-bc9c-5448-b93a-3fc3a7643005"))
@@ -2717,11 +2833,11 @@
     (pin "2" (uuid "6759666a-71e2-5880-9eed-32a17ebdad35"))
     (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/502ae41b-3a54-5abc-91c7-d41c5e2e28c0" (reference "C608") (unit 1))))
   )
-  (symbol (lib_id "XC7Z045_Lib:+1.8V_AUX") (at 304.8 88.9 0) (unit 1)
+  (symbol (lib_id "XC7Z045_Lib:PHY_DVDD_RGMII") (at 304.8 88.9 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "a537a713-dc1c-59f8-9ad6-8343b49cabca")
     (property "Reference" "#PWR07024" (at 304.8 92.71 0) (hide yes) (effects (font (size 1.27 1.27))))
-    (property "Value" "+1.8V_AUX" (at 304.8 85.344 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PHY_DVDD_RGMII" (at 304.8 85.344 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 304.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 304.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "a42a0ae7-c811-5599-98aa-69572c68fe17"))
@@ -2743,7 +2859,7 @@
     (uuid "6797d38c-fdab-5dbd-ae00-b964cbb17582")
     (property "Reference" "C609" (at 307.34 143.51 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uF" (at 307.34 146.05 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 304.8 144.78 0) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.8 144.78 0) (hide yes) (effects (font (size 1.27 1.27))))
     (property "Datasheet" "~" (at 304.8 144.78 0) (hide yes) (effects (font (size 1.27 1.27))))
     (pin "1" (uuid "5feb219d-0c34-55c7-b151-391c9a16b536"))
     (pin "2" (uuid "4861ec74-3d93-51b4-b2f9-d6e808e10ba5"))
