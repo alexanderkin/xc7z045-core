@@ -1,0 +1,61 @@
+(version 1)
+
+# ==============================================================================
+# XC7Z045-2FFG900I Flagship CoreBoard — 12-Layer ENIG + VIPPO Custom DRC Rules
+# Target Fab: JLCPCB 12L 1.60mm Symmetric Impedance Stackup (S1000-2M / JLC12161H)
+# Standards:  Xilinx UG483 / UG586 / UG476 + IPC-2221 / IPC-2152
+# ==============================================================================
+
+# 1. Board Edge Pullback (20H Rule for Power Planes, EMI & Milling Safety)
+(rule "Edge_Pullback_Tracks_And_GND"
+    (constraint edge_clearance (min 0.30mm))
+    (condition "A.Type == 'Track' || (A.Type == 'Zone' && A.NetName == 'GND')")
+)
+
+(rule "Edge_Pullback_Power_Planes_20H"
+    (constraint edge_clearance (min 0.50mm))
+    (condition "A.Type == 'Zone' && A.NetName != 'GND'")
+)
+
+# 2. Power Plane Split Clearance (>= 0.40mm between distinct power zones on L7/etc.)
+(rule "Power_Plane_Split_Clearance"
+    (constraint clearance (min 0.40mm))
+    (condition "A.Type == 'Zone' && B.Type == 'Zone' && A.NetClass != 'GND' && B.NetClass != 'GND'")
+)
+
+# 3. 12V High-Voltage Input Isolation from Low-Voltage Tracks/Zones
+(rule "Power_12V_To_Signal_Clearance"
+    (constraint clearance (min 0.25mm))
+    (condition "(A.NetName == 'V_BB_12V' || A.NetName == 'V_USBC_IN' || A.NetName == 'VBUS_SYS') && B.Type == 'Track' && B.NetClass != 'PWR_MAIN'")
+)
+
+# 4. GTX 12.5Gbps Crosstalk Isolation (Strict >= 0.35mm between distinct GTX pairs/nets)
+(rule "GTX_InterPair_Spacing"
+    (constraint clearance (min 0.35mm))
+    (condition "A.NetClass == 'GTX_100R' && B.NetClass == 'GTX_100R' && A.Type == 'Track' && B.Type == 'Track' && !A.isCoupledDiffPair(B)")
+)
+
+# 5. DDR3-1600 Anti-Crosstalk Spacing (Tracks outside BGA/FBGA fanout area)
+(rule "DDR3_Track_Spacing"
+    (constraint clearance (min 0.20mm))
+    (condition "(A.NetClass == 'DDR3_SE_50R' || A.NetClass == 'DDR3_DIFF_100R') && (B.NetClass == 'DDR3_SE_50R' || B.NetClass == 'DDR3_DIFF_100R') && A.Type == 'Track' && B.Type == 'Track' && !A.isCoupledDiffPair(B)")
+)
+
+# 6. BGA / Fine-Pitch Pad Local Neckdown Exemption (allow 0.09mm inside FFG900 / DDR3 / SY8388 / FX10A)
+(rule "FinePitch_Pad_Clearance"
+    (constraint clearance (min 0.09mm))
+    (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+)
+
+# 7. Silkscreen-to-Pad Clearance (Prevent SMT tombstoning & solderability defects)
+(rule "Silk_To_Pad_Clearance"
+    (constraint silk_clearance (min 0.15mm))
+    (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+)
+
+# 8. Annular Ring & VIPPO Via Minimums (JLCPCB 12L VIPPO standard 0.20/0.40mm)
+(rule "VIPPO_Via_Minimum"
+    (constraint via_diameter (min 0.40mm))
+    (constraint hole_size (min 0.20mm))
+    (constraint annular_width (min 0.10mm))
+)
