@@ -1,0 +1,42 @@
+---
+name: pcb-routing-qc
+description: >-
+  Run comprehensive KiCad 10 PCB routing, geometry, angle, track-width, via,
+  pad-center, 3D STEP, and DRC quality checks for XC7Z045_CoreBoard.kicad_pcb.
+  Use this skill after EVERY PCB routing, placement, or cleanup modification
+  before reporting results or committing to Git.
+---
+
+# PCB Routing & Geometry Quality Control (QC)
+
+This skill enforces all hardware routing standards defined in [AGENTS.md](../../../AGENTS.md) on `hardware/XC7Z045_CoreBoard.kicad_pcb`.
+
+## Mandatory QC Procedure
+
+After making any modification to the PCB, run the unified audit script with KiCad 10's bundled Python and `--drc`:
+
+```powershell
+& 'D:\Program Files\KiCad\10.0\bin\python.exe' 'C:\Users\lt\Desktop\xc7z045-core\.agents\skills\pcb-routing-qc\scripts\audit_pcb_qc.py' --drc
+```
+
+*(Run with `BypassSandbox: true` because KiCad 10 binaries reside in `D:\Program Files\KiCad\10.0\bin\`.)*
+
+## Checked Quality Gates (All Must Be `0` Violations)
+
+1. **KiCad 10 DRC (`--drc`)**: `0` error-severity violations (`kicad-cli pcb drc --severity-error`).
+2. **Via Spacing**: `0` overlapping/close same-net vias (`< 0.50 mm`), `0` diff-net close drills (`< 0.25 mm` drill wall).
+3. **Duplicates & Overlaps**: `0` exact/near-duplicate tracks, `0` genuine same-net crossings/overlaps/`0°` fold-backs, `0` redundant same-layer signal cycles.
+4. **Pad-Center Termination**: `100%` of connected pads terminate within `<= 0.015 mm` of pad center (`0` off-center edge-grazing tracks).
+5. **Track Width Continuity**: `0` mid-run shared-vertex width jumps, `0` near-endpoint (`<= 0.25 mm`) mismatches, `0` same-pad mismatches; only high-current trunk nets (`GND`, `VBUS_SYS`, `+1.0V_INT`) may hold multi-island width tiers.
+6. **Angle & Topology Discipline**:
+   - `0` crooked (non-`0°/45°/90°/135°`) segments outside exact `120° / 120° / 120°` Y-tees.
+   - `0` free-space `90°` right-angle bends (`88.5°..91.5°`).
+   - `0` free-space acute bends (`< 88.5°`).
+   - `0` free-space 3+-way acute or right-angle junctions (must use `120°` Y-tees).
+7. **3D Model Integrity**: `0` broken/missing `.step` file paths; all physical footprints (excluding mounting holes & test pads) covered.
+
+## Remediation Guidelines
+
+- **Any non-zero gate blocks commit**: Diagnose and fix the root cause (never suppress rules or accept partial fixes), then re-run `audit_pcb_qc.py --drc` until exit code is **`0` (`ALL PCB QC GATES PASSED`)**.
+- **For multi-branch pad convergence**: Merge branches into a symmetric `120°` Y-tee outside the pad and enter the pad center orthogonally with a single trunk.
+- **For QFN / Power-IC GND pins**: Tie opposite-side GND pads straight orthogonally through the thermal EPAD (or `135°` pass-through touching EPAD center) and align external GND vias orthogonally or with clean `H/V + 45°`.
