@@ -6,11 +6,12 @@ Checks all 10 hard engineering gates in one pass:
   1. Via spacing (same-net <0.40 / <0.50mm, diff-net drill wall <0.25mm)
   2. Exact / near-duplicate track segments
   3. Genuine same-net crossings, overlaps, and 0-deg fold-backs
-  4. Redundant same-layer signal track cycles/loops
+  4. Redundant same-layer signal track cycles/loops (excluding valid solid T-gussets)
   5. 100% pad-center track termination (<= 0.015mm)
   6. Track width continuity (0 mid-run, near-endpoint, or same-pad jumps)
-  7. Segment angle compliance (0 crooked non-0/45/90/135 deg outside 120-deg Y-tees)
-  8. Bend & junction compliance (0 free-space acute <88.5 deg or right 88.5..91.5 deg)
+  7. Strict octilinear angle compliance (100% 0/45/90/135 deg; 0 crooked, 0 120-deg Y-tees)
+  8. Bend & junction compliance (0 free-space acute <88.5 deg, 0 bare 90-deg L-bends,
+     and every free-space 3-way 90-deg corner reinforced with a solid triangular gusset)
   9. 3D STEP model coverage & path existence
  10. Optional KiCad 10 CLI DRC (--drc, asserts 0 error violations)
 """
@@ -73,6 +74,67 @@ def resolve_3d_path(raw_path, pcb_dir):
     if not os.path.isabs(p):
         p = os.path.join(pcb_dir, p)
     return os.path.normpath(p)
+
+
+def identify_solid_gussets(nl_segs):
+    """
+    Identify compact solid 45-deg/octilinear triangular gusset segments bridging
+    90-deg inner corners at 3-way junctions (length <= 2.5*w, both endpoints sit
+    on two perpendicular branches sharing a nearby 3-way apex within 1.72*w).
+    Returns:
+      gusset_seg_ids: set of track indices that are valid solid T/Y gussets
+      gusseted_corners: dict[(net, lay, apex_pt)] -> set of (round_dir1, round_dir2) pairs covered
+    """
+    gusset_seg_ids = set()
+    gusseted_corners = defaultdict(set)
+
+    for (net, lay), lst in nl_segs.items():
+        # Build vertex incidence map (exact endpoints)
+        vmap = defaultdict(list)
+        for idx, a1, a2, w in lst:
+            k1, k2 = pt_key(a1), pt_key(a2)
+            vmap[k1].append((idx, a2, w, math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0]))))
+            vmap[k2].append((idx, a1, w, math.degrees(math.atan2(a1[1] - a2[1], a1[0] - a2[0]))))
+
+        # Candidate 3+-way apexes
+        apexes = []
+        for pk, edges in vmap.items():
+            if len(edges) >= 3:
+                apexes.append((pk, edges))
+        if not apexes:
+            continue
+
+        # Check each short segment to see if it bridges two perpendicular legs of a nearby apex
+        for idx, a1, a2, w in lst:
+            L = math.hypot(a2[0] - a1[0], a2[1] - a1[1])
+            if L < 0.04 or L > 2.6 * w + 0.02:
+                continue
+            for pk, edges in apexes:
+                d1 = math.hypot(a1[0] - pk[0], a1[1] - pk[1])
+                d2 = math.hypot(a2[0] - pk[0], a2[1] - pk[1])
+                if d1 < 0.03 or d2 < 0.03 or max(d1, d2) > 1.72 * w + 0.02:
+                    continue
+                if abs(d1 - d2) > 0.025:
+                    continue
+                # Check vectors pk->a1 and pk->a2 are perpendicular (~90 deg) and align with two edges at pk
+                ang1 = math.degrees(math.atan2(a1[1] - pk[1], a1[0] - pk[0])) % 360
+                ang2 = math.degrees(math.atan2(a2[1] - pk[1], a2[0] - pk[0])) % 360
+                da = abs(ang1 - ang2) % 360
+                if da > 180:
+                    da = 360 - da
+                if not (87.5 <= da <= 92.5):
+                    continue
+                # Confirm edges exist along ang1 and ang2
+                m1 = any(min(abs((e[3] % 360) - ang1), 360 - abs((e[3] % 360) - ang1)) < 2.5 for e in edges)
+                m2 = any(min(abs((e[3] % 360) - ang2), 360 - abs((e[3] % 360) - ang2)) < 2.5 for e in edges)
+                if m1 and m2:
+                    gusset_seg_ids.add(idx)
+                    c1 = round(ang1 / 45.0) * 45 % 360
+                    c2 = round(ang2 / 45.0) * 45 % 360
+                    gusseted_corners[(net, lay, pk)].add((min(c1, c2), max(c1, c2)))
+                    break
+
+    return gusset_seg_ids, gusseted_corners
 
 
 def run_audit(pcb_path, run_drc=False):
@@ -141,15 +203,18 @@ def run_audit(pcb_path, run_drc=False):
             seen_seg.add(skey)
         nl_segs[(net, lay)].append((idx, p1, p2, w))
 
+    gusset_ids, gusseted_corners = identify_solid_gussets(nl_segs)
+
     genuine_overlaps = []
     foldbacks = []
     for (net, lay), lst in nl_segs.items():
-        n = len(lst)
+        # Filter out valid solid gusset segments when checking overlaps/cycles
+        main_lst = [x for x in lst if x[0] not in gusset_ids]
+        n = len(main_lst)
         for i in range(n):
-            _, a1, a2, w1 = lst[i]
+            _, a1, a2, w1 = main_lst[i]
             for j in range(i + 1, n):
-                _, b1, b2, w2 = lst[j]
-                # Shared vertex? Check 0-deg foldback
+                _, b1, b2, w2 = main_lst[j]
                 shared = None
                 for pa, oa in ((a1, a2), (a2, a1)):
                     for pb, ob in ((b1, b2), (b2, b1)):
@@ -183,7 +248,6 @@ def run_audit(pcb_path, run_drc=False):
                     if not (min_end < 0.16 and d >= min_end * 0.65):
                         genuine_overlaps.append((net, board.GetLayerName(lay), round(d, 3), pt_key(a1), pt_key(a2)))
 
-    # Same-layer signal cycles
     pwr_prefixes = ("GND", "+", "V_", "VBUS", "VCC", "VADJ", "3V3", "MGT", "PL_DDRVTT", "PS_DDRVTT", "PL_VTT", "PS_VTT", "PHY_VDD")
     cycle_nets = set()
     for (net, lay), lst in nl_segs.items():
@@ -197,7 +261,9 @@ def run_audit(pcb_path, run_drc=False):
                 x = parent[x]
             return x
 
-        for _, a1, a2, _ in lst:
+        for idx, a1, a2, _ in lst:
+            if idx in gusset_ids:
+                continue
             k1, k2 = pt_key(a1), pt_key(a2)
             if k1 == k2:
                 continue
@@ -207,7 +273,7 @@ def run_audit(pcb_path, run_drc=False):
                 break
             parent[r1] = r2
 
-    print(f"[2] TRACKS (total={len(tracks)}): duplicates={dup_cnt}, genuine_overlaps={len(genuine_overlaps)}, 0deg_foldbacks={len(foldbacks)}, signal_cycles={len(cycle_nets)}")
+    print(f"[2] TRACKS (total={len(tracks)}, solid_gussets={len(gusset_ids)}): duplicates={dup_cnt}, genuine_overlaps={len(genuine_overlaps)}, 0deg_foldbacks={len(foldbacks)}, signal_cycles={len(cycle_nets)}")
     if dup_cnt or genuine_overlaps or foldbacks or cycle_nets:
         failures.append(f"Track topology defects: dup={dup_cnt}, overlap={len(genuine_overlaps)}, foldback={len(foldbacks)}, cycles={len(cycle_nets)}")
         for x in genuine_overlaps[:5]:
@@ -240,7 +306,9 @@ def run_audit(pcb_path, run_drc=False):
                     max_dim = max(max_dim, sx, sy)
                     rot = pad.GetOrientationDegrees() % 180
                     hx, hy = (sy * 0.5, sx * 0.5) if abs(rot - 90) < 45 else (sx * 0.5, sy * 0.5)
-                    for _, a1, a2, w in nl_segs.get((net, lay), ()):
+                    for idx, a1, a2, w in nl_segs.get((net, lay), ()):
+                        if idx in gusset_ids:
+                            continue
                         if (
                             (abs(a1[0] - px) <= hx + w * 0.5 + 0.02 and abs(a1[1] - py) <= hy + w * 0.5 + 0.02)
                             or (abs(a2[0] - px) <= hx + w * 0.5 + 0.02 and abs(a2[1] - py) <= hy + w * 0.5 + 0.02)
@@ -325,7 +393,7 @@ def run_audit(pcb_path, run_drc=False):
         failures.append(f"Track width jumps/inconsistencies: mid={mid_jumps}, near={near_jumps}, pad={pad_jumps}, nets={bad_multi_nets}")
 
     # ------------------------------------------------------------------
-    # 7 & 8. ANGLES, BENDS & JUNCTIONS
+    # 7 & 8. STRICT OCTILINEAR ANGLES, BENDS & GUSSETED 3-WAY JUNCTIONS
     # ------------------------------------------------------------------
     via_pts = defaultdict(set)
     for n, x, y, _, _ in v_data:
@@ -347,27 +415,26 @@ def run_audit(pcb_path, run_drc=False):
                 return True
         return False
 
+    # Build main-track adjacency (excluding solid gusset triangles!)
     adj = defaultdict(lambda: defaultdict(list))
+    crooked = 0
     for (net, lay), lst in nl_segs.items():
         for idx, a1, a2, _ in lst:
+            ang = (math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0])) + 360) % 180
+            if not any(abs(ang - a) <= 1.5 for a in (0, 45, 90, 135, 180)):
+                crooked += 1
+            if idx in gusset_ids:
+                continue
             k1, k2 = pt_key(a1), pt_key(a2)
             adj[(net, lay)][k1].append((idx, math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0]))))
             adj[(net, lay)][k2].append((idx, math.degrees(math.atan2(a1[1] - a2[1], a1[0] - a2[0]))))
 
-    ytee_120_segs = set()
-    ytee_120_nodes = 0
-    free_2_acute, free_2_right, free_3_acute, free_3_right = 0, 0, 0, 0
+    free_2_acute, free_2_right = 0, 0
+    free_3_acute, free_3_bare_right = 0, 0
+    gusseted_t_nodes = 0
     for (net, lay), vmap in adj.items():
         for pk, edges in vmap.items():
             deg = len(edges)
-            if deg == 3:
-                dirs = sorted(e[1] % 360 for e in edges)
-                gaps = [(dirs[(k + 1) % 3] - dirs[k]) % 360 for k in range(3)]
-                if all(117.0 <= g <= 123.0 for g in gaps):
-                    ytee_120_nodes += 1
-                    for e in edges:
-                        ytee_120_segs.add(e[0])
-                    continue
             if deg < 2 or on_pv(net, lay, pk):
                 continue
             if deg == 2:
@@ -381,28 +448,33 @@ def run_audit(pcb_path, run_drc=False):
             else:
                 dirs = sorted(e[1] % 360 for e in edges)
                 gaps = [(dirs[(k + 1) % deg] - dirs[k]) % 360 for k in range(deg)]
-                mg = min(gaps)
-                if mg < 88.5:
+                if min(gaps) < 88.5:
                     free_3_acute += 1
-                elif mg <= 91.5:
-                    free_3_right += 1
-
-    crooked = 0
-    for (net, lay), lst in nl_segs.items():
-        for idx, a1, a2, _ in lst:
-            if idx in ytee_120_segs:
-                continue
-            ang = (math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0])) + 360) % 180
-            if not any(abs(ang - a) <= 1.5 for a in (0, 45, 90, 135, 180)):
-                crooked += 1
+                else:
+                    # Check every ~90 deg gap is reinforced with a valid solid gusset!
+                    covered = gusseted_corners.get((net, lay, pk), set())
+                    missing_gusset = False
+                    has_90 = False
+                    for k in range(deg):
+                        if 88.5 <= gaps[k] <= 91.5:
+                            has_90 = True
+                            c1 = round(dirs[k] / 45.0) * 45 % 360
+                            c2 = round(dirs[(k + 1) % deg] / 45.0) * 45 % 360
+                            if (min(c1, c2), max(c1, c2)) not in covered:
+                                missing_gusset = True
+                    if has_90:
+                        if missing_gusset:
+                            free_3_bare_right += 1
+                        else:
+                            gusseted_t_nodes += 1
 
     print(
-        f"[5] ANGLES & BENDS: crooked={crooked}, 120deg_Y_tees={ytee_120_nodes}, "
-        f"free_acute(2w/3w)={free_2_acute}/{free_3_acute}, free_90deg(2w/3w)={free_2_right}/{free_3_right}"
+        f"[5] ANGLES & BENDS: non_octilinear={crooked}, gusseted_T/Y_nodes={gusseted_t_nodes}, "
+        f"free_acute(2w/3w)={free_2_acute}/{free_3_acute}, bare_90deg(2w/3w)={free_2_right}/{free_3_bare_right}"
     )
-    if crooked or free_2_acute or free_2_right or free_3_acute or free_3_right:
+    if crooked or free_2_acute or free_2_right or free_3_acute or free_3_bare_right:
         failures.append(
-            f"Angle/bend violations: crooked={crooked}, acute={free_2_acute}+{free_3_acute}, 90deg={free_2_right}+{free_3_right}"
+            f"Angle/bend violations: non_octilinear={crooked}, acute={free_2_acute}+{free_3_acute}, bare_90deg={free_2_right}+{free_3_bare_right}"
         )
 
     # ------------------------------------------------------------------

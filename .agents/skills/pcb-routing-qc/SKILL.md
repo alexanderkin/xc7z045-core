@@ -29,14 +29,14 @@ After making any modification to the PCB, run the unified audit script with KiCa
 4. **Pad-Center Termination**: `100%` of connected pads terminate within `<= 0.015 mm` of pad center (`0` off-center edge-grazing tracks).
 5. **Track Width Continuity**: `0` mid-run shared-vertex width jumps, `0` near-endpoint (`<= 0.25 mm`) mismatches, `0` same-pad mismatches; only high-current trunk nets (`GND`, `VBUS_SYS`, `+1.0V_INT`) may hold multi-island width tiers.
 6. **Angle & Topology Discipline**:
-   - `0` crooked (non-`0°/45°/90°/135°`) segments outside exact `120° / 120° / 120°` Y-tees.
-   - `0` free-space `90°` right-angle bends (`88.5°..91.5°`).
+   - `0` non-octilinear segments (`100%` of segments MUST be `0° / 45° / 90° / 135°` — `120°` Y-tees and off-angle traces are strictly forbidden).
+   - `0` bare free-space `90°` right-angle bends (`88.5°..91.5°`).
    - `0` free-space acute bends (`< 88.5°`).
-   - `0` free-space 3+-way acute or right-angle junctions (must use `120°` Y-tees).
+   - `0` un-gusseted free-space 3+-way acute or `90°` junctions (every unavoidable free-space T / 45°-Y `90°` inner corner MUST carry a compact solid `45°`/octilinear triangular gusset with `d <= 1.70 × w` at uniform width `w`).
 7. **3D Model Integrity**: `0` broken/missing `.step` file paths; all physical footprints (excluding mounting holes & test pads) covered.
 
 ## Remediation Guidelines
 
 - **Any non-zero gate blocks commit**: Diagnose and fix the root cause (never suppress rules or accept partial fixes), then re-run `audit_pcb_qc.py --drc` until exit code is **`0` (`ALL PCB QC GATES PASSED`)**.
-- **For multi-branch pad convergence**: Merge branches into a symmetric `120°` Y-tee outside the pad and enter the pad center orthogonally with a single trunk.
+- **For multi-branch pad convergence / unavoidable T-junctions**: Avoid free-space 3-way splits when daisy-chaining or via-branching fits. When unavoidable, route strictly orthogonal (`0°/90°`) into the pad centerline and add compact solid `45°` triangular gussets (`d ≈ 1.45 × w`, uniform width `w`) across the inner `90°` corners.
 - **For QFN / Power-IC GND pins**: Tie opposite-side GND pads straight orthogonally through the thermal EPAD (or `135°` pass-through touching EPAD center) and align external GND vias orthogonally or with clean `H/V + 45°`.
