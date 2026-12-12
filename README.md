@@ -27,5 +27,5 @@
 
 ## 目录结构与当前状态
 - `hardware/` — **KiCad 10 原理图已完成（ERC 0 错误 / 0 警告，独立网表审计 100% 通过）**：含根页 + 12 张模块化子图（`XC7Z045_CoreBoard.kicad_pro`）、68 器件符号库（含 900 球 19 单元 `XC7Z045-2FFG900I`）、13 个专用封装库、BOM 清单与 13 页 PDF 预览
-- `fpga/` — 待建：Vivado `xc7z045ffg900-2` MIG 校验工程、PS 配置与 Bring-up 测试工程
+- `fpga/` — **Vivado 2023.1 硬件硬校验已通过（`xc7z045ffg900-2` 0 Error / 0 Critical Warning）**：含 PL 2 GB DDR3L `MIG 7 Series 4.2` 配置（`MT41K512M16HA-125`, `A15=G7`, `200 MHz D9/D8`, 800 MHz / 1600 MT/s）、Zynq PS7 全外设一键建工程脚本（`fpga/scripts/create_and_verify.tcl`）、顶层约束与实测 DRC/IO 报告
 - `reference/` — 外部参考原理图与官方 Datasheet（含 `xc7z045ffg900pkg.txt` 等 13 份官方资料）

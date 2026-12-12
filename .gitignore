@@ -18,6 +18,7 @@ _autosave-*
 *.ses
 
 # Vivado / Vitis build artifacts
+fpga/build_verify/
 *.jou
 *.log
 *.str
