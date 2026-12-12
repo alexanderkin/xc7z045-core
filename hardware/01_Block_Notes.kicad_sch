@@ -1,70 +1,583 @@
 (kicad_sch
-  (version 20260306)
-  (generator "eeschema")
-  (generator_version "10.0")
-  (uuid "0e63ec19-bdc7-5746-bca9-11c07db81b1d")
-  (paper "A3")
-  (title_block
-    (title "01 - System Spec, Power Sequence & 12L Stackup")
-    (date "2026-12-12")
-    (rev "V1.0")
-    (company "XC7Z045-2FFG900I Flagship SoM")
-    (comment 1 "KiCad 10 | 12-Layer VIPPO | PS 1GB + PL 2GB DDR3L | 16x GTX | 4x FX10A-144")
-    (comment 2 "Sheet 2 of 13")
-  )
-  (lib_symbols
-
-  )
-  (rectangle (start 15.24 15.24) (end 200.66 134.62) (stroke (width 0.3) (type dash) (color 40 90 160 1)) (fill (type none)) (uuid "9689f11f-01e4-5140-b945-b15cec364499"))
-  (text "1. CORE BOARD SPECIFICATION SUMMARY (V1.0 LOCKED)" (exclude_from_sim no) (at 17.78 19.05 0) (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "c2a007f4-ade2-5bb8-931d-fea309773dcf"))
-  (text "SoC:          Xilinx XC7Z045-2FFG900I (Dual Cortex-A9 + 350K LC + 900 DSP + 16x 12.5Gbps GTX)" (exclude_from_sim no) (at 20.32 27.94 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "49253e02-6334-5cbc-9899-e7c7de6f56c6"))
-  (text "PS Memory:    1 GB 32-bit DDR3L @ 1.35V (Bank 502, 2x MT41K256M16TW-107 + TPS51200 #1)" (exclude_from_sim no) (at 20.32 38.1 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "53dea3c3-9b84-590e-8677-b8291bfd33e8"))
-  (text "PL Memory:    2 GB 32-bit DDR3L @ 1.35V (Bank 33/34, 2x MT41K512M16HA-125, A15=G7 + TPS51200 #2)" (exclude_from_sim no) (at 20.32 48.26 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "b5b14d4a-1099-5f50-80e8-27234de83a3e"))
-  (text "Storage:      32 MB QSPI Flash (W25Q256JVEIQ, 3.3V!) + 8 GB eMMC 5.1 (KLM8G1GETF-B041, 1.8V SD1)" (exclude_from_sim no) (at 20.32 58.42 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "ff8af07d-e5eb-5680-b648-9883b77b8304"))
-  (text "Gigabit PHY:  Motorcomm YT8521SC-CA (Bank 501 1.8V RGMII, 4x MDI pairs + LED0/1 routed to CN1)" (exclude_from_sim no) (at 20.32 68.58 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "79202a29-7c23-53cd-bf6a-22e25eeadeda"))
-  (text "Type-C #1:    Debug Only — FT2232HQ (JTAG+UART) + 93LC56BT-I/OT + 2x SN74AXC4T774 (Ioff Isolated)" (exclude_from_sim no) (at 20.32 78.74 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "b693aa29-a6a5-5650-bbf2-b72838a55a52"))
-  (text "Type-C #2:    Standalone Power — CH224K USB-PD 12V/3A (5V fallback), 1k VDD / 10k VBUS" (exclude_from_sim no) (at 20.32 88.9 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "bba99958-1e19-50bb-ad43-9bd67db46b1f"))
-  (text "Power Mux:    Dual LM74800-Q1 + 4x CSD18532Q5B (Baseboard 12V/7.2A [24x0.3A FX10A] Priority, 14.15V OVP)" (exclude_from_sim no) (at 20.32 99.06 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "5ed80ed0-fea6-5e0f-91c5-2a0aabd9d91d"))
-  (text "Expansion:    4x FX10A-144 BTB (576 Pin): Bank35 HP + Bank9..13 HR (262 IO) + 16x GTX + PHY MDI + 12V" (exclude_from_sim no) (at 20.32 109.22 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "825d814f-2c4d-5132-8a8f-89c28da43124"))
-  (rectangle (start 208.28 15.24) (end 403.86 134.62) (stroke (width 0.3) (type dash) (color 40 90 160 1)) (fill (type none)) (uuid "2afd4dca-96aa-5452-b960-01f088c23e24"))
-  (text "2. HARDWARE PG-CHAIN POWER-UP SEQUENCE (DS191 & UG476)" (exclude_from_sim no) (at 210.82 19.05 0) (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "847cb081-3739-56ed-b90e-a8acabf10602"))
-  (text "Step 0:  VBUS_SYS (5V~14.2V) -> TPS70933DBVR (30V LDO) -> +3.3V_STBY (Always-On PG Pull-Up Rail)" (exclude_from_sim no) (at 213.36 27.94 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "746ba4cf-d023-52f9-aa06-e538f143f721"))
-  (text "Step 1:  VBUS_SYS -> TPS53355DQPR (30A, 500kHz FCCM, TRIP=150k/33A) -> +1.0V_INT -> 1V0_PG" (exclude_from_sim no) (at 213.36 38.1 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "373efb02-cbac-5573-8bb7-e360adbad0ba"))
-  (text "Step 2:  1V0_PG -> SY8388ARHC #1 (8A) -> +1.8V_AUX (VCCAUX/Bank501/Bank35/VCCPLL/VCCADC) -> 1V8_PG" (exclude_from_sim no) (at 213.36 48.26 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "14862f33-6ab1-5b5f-9909-806c2d36ddc7"))
-  (text "Step 2b: 1V8_PG -> TPS62130ARGTR #0 (3A) -> +2.0V_AUXIO (VCCAUX_IO_G0 P11/T11/V11) -> 2V0_PG" (exclude_from_sim no) (at 213.36 58.42 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "5fa6c044-4667-5d84-a64d-987d5c729bce"))
-  (text "Step 3:  2V0_PG -> SY8388ARHC #2 (8A) -> +1.35V_DDR (PS+PL DDR3L) -> 1V35_PG -> 2x TPS51200 (0.675V)" (exclude_from_sim no) (at 213.36 68.58 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "bbcdc7c6-7119-5d8c-9f8c-bf852f7b9ede"))
-  (text "Step 4:  1V35_PG -> SY8388ARHC #3 (8A) -> +3.3V_SYS (Bank0/500/HR/QSPI/PHY/eMMC) -> 3V3_PG" (exclude_from_sim no) (at 213.36 78.74 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "d9261cfe-6eef-52db-af01-11f15eb418dc"))
-  (text "Step 5:  3V3_PG -> TPS62130ARGTR #1 (0.1% FB + pi-filter) -> MGTAVCC (1.00V +/-3%) -> MGTAVCC_PG" (exclude_from_sim no) (at 213.36 88.9 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "813c6e77-04ea-5b41-b394-56906c11bb47"))
-  (text "Step 6:  MGTAVCC_PG -> TPS62130ARGTR #2 (0.1% FB + pi-filter) -> MGTAVTT (1.20V +/-2.5%) -> SYS_PG" (exclude_from_sim no) (at 213.36 99.06 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "e122c3c2-d535-5539-a559-29247a97ebdc"))
-  (text "Step 7:  SYS_PG -> HX811T Reset Supervisor (200ms delay) -> PS_POR_B released HIGH!" (exclude_from_sim no) (at 213.36 109.22 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "37824f56-02f2-5a09-88c6-a97cf07a9394"))
-  (rectangle (start 15.24 142.24) (end 200.66 274.32) (stroke (width 0.3) (type dash) (color 40 90 160 1)) (fill (type none)) (uuid "ddfa3adc-69a0-5b2d-a576-dfaf224ab9ef"))
-  (text "3. 12-LAYER ENIG VIPPO PCB STACKUP (JLCPCB 1.6mm)" (exclude_from_sim no) (at 17.78 146.05 0) (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "a672fedc-4bf4-5d43-9d81-281847f83098"))
-  (text "L1  (Top):  Component Placement (FFG900, 4x DDR3L, eMMC, QSPI, PHY, Dual Type-C, Power)" (exclude_from_sim no) (at 20.32 152.4 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "512bad1c-fb31-5b90-99fa-b77810516d45"))
-  (text "L2  (GND1): Solid Reference Ground Plane 1" (exclude_from_sim no) (at 20.32 162.05 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "8d25b414-74be-554f-a0ab-e48373213f44"))
-  (text "L3  (Sig1): GTX Quad 109/110 (100R Diff Stripline) + PL DDR3 Data Groups" (exclude_from_sim no) (at 20.32 171.7 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "2067933f-dace-5418-9053-a88a97709475"))
-  (text "L4  (GND2): Solid Reference Ground Plane 2 (GTX Isolation)" (exclude_from_sim no) (at 20.32 181.35 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "12d11dcb-e864-5f32-a6ab-8747b57a3ce1"))
-  (text "L5  (Sig2): GTX Quad 111/112 (100R Diff Stripline) + PS DDR3 Data + Bank 35 HP" (exclude_from_sim no) (at 20.32 191 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "37b4bf09-3805-5bb4-8566-7ed159ae14c5"))
-  (text "L6  (PWR1): +1.0V_INT (30A Solid Copper Pour) + VCCPINT / VCCBRAM" (exclude_from_sim no) (at 20.32 200.65 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "b1085df2-76b5-50bb-a538-9a45ca45c7b2"))
-  (text "L7  (PWR2): +1.35V_DDR, +1.8V_AUX, +2.0V_AUXIO, +3.3V_SYS, MGTAVCC, MGTAVTT" (exclude_from_sim no) (at 20.32 210.3 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "4fa38635-2019-5de9-b446-7ba38a16467a"))
-  (text "L8  (GND3): Solid Reference Ground Plane 3" (exclude_from_sim no) (at 20.32 219.95 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "bef7e2db-3717-5a2f-b94b-0848f9a7c47f"))
-  (text "L9  (Sig3): PS & PL DDR3 Fly-by Addr/Ctrl + Gigabit PHY MDI 100R Diff + HR Fanout" (exclude_from_sim no) (at 20.32 229.6 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "640a8e38-f4eb-56ab-a94a-4b8be76b5ae8"))
-  (text "L10 (Sig4): Bank 9/10/11/12/13 HR Fanout (Orthogonal to L9)" (exclude_from_sim no) (at 20.32 239.25 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "5f0ec321-69a0-5404-896e-a285ffd71c7a"))
-  (text "L11 (GND4): Solid Reference Ground Plane 4" (exclude_from_sim no) (at 20.32 248.9 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "e70631c8-07e2-51c7-88e4-0369f915187b"))
-  (text "L12 (Bot):  BGA Decoupling Matrix, 4x FX10A-144 BTB (1.5mm Poka-Yoke Offset), FT2232HQ" (exclude_from_sim no) (at 20.32 258.55 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "fda9228a-4ad4-5ce6-8dbd-068e8359316f"))
-  (rectangle (start 208.28 142.24) (end 403.86 246.38) (stroke (width 0.3) (type dash) (color 40 90 160 1)) (fill (type none)) (uuid "239e5f64-0b48-5c7c-a3b9-843ff834de01"))
-  (text "4. CRITICAL OFFICIAL COMPLIANCE CHECKLIST (VERIFIED)" (exclude_from_sim no) (at 210.82 146.05 0) (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "0fd3a3a6-62fd-5205-ae58-4244555cd17b"))
-  (text "[PASS] LM74800-Q1 EPAD (Pin 13 RTN) LEFT FLOATING (NC) — preserves reverse polarity protection" (exclude_from_sim no) (at 213.36 152.4 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "61ce4daa-2542-5a4c-a62f-f30e78c0ecfd"))
-  (text "[PASS] LM74800-Q1 OVP = 105k/10k (14.15V typ, 14.87V max) < TPS53355 15.0V VIN max!" (exclude_from_sim no) (at 213.36 160.528 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "ce6b888e-ee67-5cc1-8040-06619c6d23e1"))
-  (text "[PASS] CH224K Pin 1 (VDD) powered via 1.0k (0805) from V_USBC_IN; Pin 8 (VBUS) via 10k" (exclude_from_sim no) (at 213.36 168.656 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "0e012131-cd0b-58cd-ae71-8358a37ebb56"))
-  (text "[PASS] TPS70933DBVR: EN(3)=NC floating (internal 300nA PU; NEVER tie EN to 12V > 6.5V max!)" (exclude_from_sim no) (at 213.36 176.784 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "e34b5221-2dd3-567b-9e6c-49fd270f32fa"))
-  (text "[PASS] TPS53355DQPR: VREG(18)=4.7uF, RF(22)=OPEN(500kHz), MODE(20)->PGOOD(FCCM), TRIP=150k(33A)" (exclude_from_sim no) (at 213.36 184.912 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "682f9bcd-32d9-5a42-af65-2d1eb29533f8"))
-  (text "[PASS] 3x TPS62130ARGTR (A-suffix!): PG=Low on EN=Low + 0.1% FB (< +/-2.27% < DS191 +/-2.5%)" (exclude_from_sim no) (at 213.36 193.04 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "01a4b5b8-b0c9-5f9b-ae56-c9ddf20727c3"))
-  (text "[PASS] TPS51200DRCR: VO = 3x 10uF MLCC (no 100uF bulk), REFOUT total cap ~0.18uF < 0.47uF!" (exclude_from_sim no) (at 213.36 201.168 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "a223c3c4-a0fa-5aa4-a7a0-f2b2f2f4e1a5"))
-  (text "[PASS] 93LC56BT-I/OT (SOT-23-6): Pin 1=DO (2.2k->EEDATA), Pin 5=CS (->EECS)" (exclude_from_sim no) (at 213.36 209.296 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "5a67aaf4-b04f-5586-86af-9fa497fe1270"))
-  (text "[PASS] FT2232HQ: Pin 4=VPHY, Pin 9=VPLL; SN74AXC4T774 internal 71k PD noted" (exclude_from_sim no) (at 213.36 217.424 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "86fdfda5-46d9-5a2a-ab91-4b3085d72e47"))
-  (text "[PASS] QSPI: MUST populate 3.3V W25Q256JVEIQ (JV), NEVER 1.8V W25Q256JWEIQ (JW)!" (exclude_from_sim no) (at 213.36 225.552 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "e93e9048-9255-5999-99bf-7eb6745e7623"))
-  (text "[PASS] 7-Series DCI VRP/VRN = 80.6R 1% (UG471); GTX Quad 112 RCAL AB10/AB9 = 100R 1% (UG476)" (exclude_from_sim no) (at 213.36 233.68 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "228bfb59-791a-5c0c-82d9-029d5cd6deee"))
-  (text "[PASS] XC7Z045-FFG900 all 900 balls parsed directly from xc7z045ffg900pkg.txt (0 errors)" (exclude_from_sim no) (at 213.36 241.808 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "6c380455-b362-5753-b00f-ba103254bb92"))
-  (sheet_instances (path "/" (page "1")))
-  (embedded_fonts no)
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0e63ec19-bdc7-5746-bca9-11c07db81b1d")
+	(paper "A3")
+	(title_block
+		(title "01 - System Spec, Power Sequence & 12L Stackup")
+		(date "2026-12-12")
+		(rev "V1.0")
+		(company "XC7Z045-2FFG900I Flagship SoM")
+		(comment 1 "KiCad 10 | 12-Layer VIPPO | PS 1GB + PL 2GB DDR3L | 16x GTX | 4x FX10A-144")
+		(comment 2 "Sheet 2 of 13")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 208.28 142.24)
+		(end 403.86 246.38)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 40 90 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "239e5f64-0b48-5c7c-a3b9-843ff834de01")
+	)
+	(rectangle
+		(start 208.28 15.24)
+		(end 403.86 134.62)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 40 90 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2afd4dca-96aa-5452-b960-01f088c23e24")
+	)
+	(rectangle
+		(start 15.24 15.24)
+		(end 200.66 134.62)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 40 90 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9689f11f-01e4-5140-b945-b15cec364499")
+	)
+	(rectangle
+		(start 15.24 142.24)
+		(end 200.66 274.32)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 40 90 160 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ddfa3adc-69a0-5b2d-a576-dfaf224ab9ef")
+	)
+	(text "[PASS] 3x TPS62130ARGTR (A-suffix!): PG=Low on EN=Low + 0.1% FB (< +/-2.27% < DS191 +/-2.5%)"
+		(exclude_from_sim no)
+		(at 213.36 193.04 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "01a4b5b8-b0c9-5f9b-ae56-c9ddf20727c3")
+	)
+	(text "[PASS] CH224K Pin 1 (VDD) powered via 1.0k (0805) from V_USBC_IN; Pin 8 (VBUS) via 10k"
+		(exclude_from_sim no)
+		(at 213.36 168.656 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "0e012131-cd0b-58cd-ae71-8358a37ebb56")
+	)
+	(text "4. CRITICAL OFFICIAL COMPLIANCE CHECKLIST (VERIFIED)"
+		(exclude_from_sim no)
+		(at 210.82 146.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "0fd3a3a6-62fd-5205-ae58-4244555cd17b")
+	)
+	(text "L4  (GND2): Solid Reference Ground Plane 2 (GTX Isolation)"
+		(exclude_from_sim no)
+		(at 20.32 181.35 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "12d11dcb-e864-5f32-a6ab-8747b57a3ce1")
+	)
+	(text "Step 2:  1V0_PG -> SY8388ARHC #1 (8A) -> +1.8V_AUX (VCCAUX/Bank501/Bank35/VCCPLL/VCCADC) -> 1V8_PG"
+		(exclude_from_sim no)
+		(at 213.36 48.26 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "14862f33-6ab1-5b5f-9909-806c2d36ddc7")
+	)
+	(text "L3  (Sig1): GTX Quad 109/110 (100R Diff Stripline) + PL DDR3 Data Groups"
+		(exclude_from_sim no)
+		(at 20.32 171.7 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "2067933f-dace-5418-9053-a88a97709475")
+	)
+	(text "[PASS] 7-Series DCI VRP/VRN = 80.6R 1% (UG471); GTX Quad 112 RCAL AB10/AB9 = 100R 1% (UG476)"
+		(exclude_from_sim no)
+		(at 213.36 233.68 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "228bfb59-791a-5c0c-82d9-029d5cd6deee")
+	)
+	(text "Step 1:  VBUS_SYS -> TPS53355DQPR (30A, 500kHz FCCM, TRIP=150k/33A) -> +1.0V_INT -> 1V0_PG"
+		(exclude_from_sim no)
+		(at 213.36 38.1 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "373efb02-cbac-5573-8bb7-e360adbad0ba")
+	)
+	(text "Step 7:  SYS_PG -> HX811T Reset Supervisor (200ms delay) -> PS_POR_B released HIGH!"
+		(exclude_from_sim no)
+		(at 213.36 109.22 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "37824f56-02f2-5a09-88c6-a97cf07a9394")
+	)
+	(text "L5  (Sig2): GTX Quad 111/112 (100R Diff Stripline) + PS DDR3 Data + Bank 35 HP"
+		(exclude_from_sim no)
+		(at 20.32 191 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "37b4bf09-3805-5bb4-8566-7ed159ae14c5")
+	)
+	(text "SoC:          Xilinx XC7Z045-2FFG900I (Dual Cortex-A9 + 350K LC + 900 DSP + 16x 12.5Gbps GTX)"
+		(exclude_from_sim no)
+		(at 20.32 27.94 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "49253e02-6334-5cbc-9899-e7c7de6f56c6")
+	)
+	(text "L7  (PWR2): +1.35V_DDR, +1.8V_AUX, +2.0V_AUXIO, +3.3V_SYS, MGTAVCC, MGTAVTT"
+		(exclude_from_sim no)
+		(at 20.32 210.3 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "4fa38635-2019-5de9-b446-7ba38a16467a")
+	)
+	(text "L1  (Top):  Component Placement (FFG900, 4x DDR3L, eMMC, QSPI, PHY, Dual Type-C, Power)"
+		(exclude_from_sim no)
+		(at 20.32 152.4 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "512bad1c-fb31-5b90-99fa-b77810516d45")
+	)
+	(text "PS Memory:    1 GB 32-bit DDR3L @ 1.35V (Bank 502, 2x MT41K256M16TW-107 + TPS51200 #1)"
+		(exclude_from_sim no)
+		(at 20.32 38.1 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "53dea3c3-9b84-590e-8677-b8291bfd33e8")
+	)
+	(text "[PASS] 93LC56BT-I/OT (SOT-23-6): Pin 1=DO (2.2k->EEDATA), Pin 5=CS (->EECS)"
+		(exclude_from_sim no)
+		(at 213.36 209.296 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "5a67aaf4-b04f-5586-86af-9fa497fe1270")
+	)
+	(text "Power Mux:    Dual LM74800-Q1 + 4x CSD18532Q5B (Baseboard 12V/7.2A [24x0.3A FX10A] Priority, 14.15V OVP)"
+		(exclude_from_sim no)
+		(at 20.32 99.06 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "5ed80ed0-fea6-5e0f-91c5-2a0aabd9d91d")
+	)
+	(text "L10 (Sig4): Bank 9/10/11/12/13 HR Fanout (Orthogonal to L9)"
+		(exclude_from_sim no)
+		(at 20.32 239.25 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "5f0ec321-69a0-5404-896e-a285ffd71c7a")
+	)
+	(text "Step 2b: 1V8_PG -> TPS62130ARGTR #0 (3A) -> +2.0V_AUXIO (VCCAUX_IO_G0 P11/T11/V11) -> 2V0_PG"
+		(exclude_from_sim no)
+		(at 213.36 58.42 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "5fa6c044-4667-5d84-a64d-987d5c729bce")
+	)
+	(text "[PASS] LM74800-Q1 EPAD (Pin 13 RTN) LEFT FLOATING (NC) — preserves reverse polarity protection"
+		(exclude_from_sim no)
+		(at 213.36 152.4 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "61ce4daa-2542-5a4c-a62f-f30e78c0ecfd")
+	)
+	(text "L9  (Sig3): PS & PL DDR3 Fly-by Addr/Ctrl + Gigabit PHY MDI 100R Diff + HR Fanout"
+		(exclude_from_sim no)
+		(at 20.32 229.6 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "640a8e38-f4eb-56ab-a94a-4b8be76b5ae8")
+	)
+	(text "[PASS] TPS53355DQPR: VREG(18)=4.7uF, RF(22)=OPEN(500kHz), MODE(20)->PGOOD(FCCM), TRIP=150k(33A)"
+		(exclude_from_sim no)
+		(at 213.36 184.912 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "682f9bcd-32d9-5a42-af65-2d1eb29533f8")
+	)
+	(text "[PASS] XC7Z045-FFG900 all 900 balls parsed directly from xc7z045ffg900pkg.txt (0 errors)"
+		(exclude_from_sim no)
+		(at 213.36 241.808 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "6c380455-b362-5753-b00f-ba103254bb92")
+	)
+	(text "Step 0:  VBUS_SYS (5V~14.2V) -> TPS70933DBVR (30V LDO) -> +3.3V_STBY (Always-On PG Pull-Up Rail)"
+		(exclude_from_sim no)
+		(at 213.36 27.94 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "746ba4cf-d023-52f9-aa06-e538f143f721")
+	)
+	(text "Gigabit PHY:  Motorcomm YT8521SC-CA (Bank 501 1.8V RGMII, 4x MDI pairs + LED0/1 routed to CN1)"
+		(exclude_from_sim no)
+		(at 20.32 68.58 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "79202a29-7c23-53cd-bf6a-22e25eeadeda")
+	)
+	(text "Step 5:  3V3_PG -> TPS62130ARGTR #1 (0.1% FB + pi-filter) -> MGTAVCC (1.00V +/-3%) -> MGTAVCC_PG"
+		(exclude_from_sim no)
+		(at 213.36 88.9 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "813c6e77-04ea-5b41-b394-56906c11bb47")
+	)
+	(text "Expansion:    4x FX10A-144 BTB (576 Pin): Bank35 HP + Bank9..13 HR (262 IO) + 16x GTX + PHY MDI + 12V"
+		(exclude_from_sim no)
+		(at 20.32 109.22 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "825d814f-2c4d-5132-8a8f-89c28da43124")
+	)
+	(text "2. HARDWARE PG-CHAIN POWER-UP SEQUENCE (DS191 & UG476)"
+		(exclude_from_sim no)
+		(at 210.82 19.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "847cb081-3739-56ed-b90e-a8acabf10602")
+	)
+	(text "[PASS] FT2232HQ: Pin 4=VPHY, Pin 9=VPLL; SN74AXC4T774 internal 71k PD noted"
+		(exclude_from_sim no)
+		(at 213.36 217.424 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "86fdfda5-46d9-5a2a-ab91-4b3085d72e47")
+	)
+	(text "L2  (GND1): Solid Reference Ground Plane 1"
+		(exclude_from_sim no)
+		(at 20.32 162.05 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "8d25b414-74be-554f-a0ab-e48373213f44")
+	)
+	(text "[PASS] TPS51200DRCR: VO = 3x 10uF MLCC (no 100uF bulk), REFOUT total cap ~0.18uF < 0.47uF!"
+		(exclude_from_sim no)
+		(at 213.36 201.168 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "a223c3c4-a0fa-5aa4-a7a0-f2b2f2f4e1a5")
+	)
+	(text "3. 12-LAYER ENIG VIPPO PCB STACKUP (JLCPCB 1.6mm)"
+		(exclude_from_sim no)
+		(at 17.78 146.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "a672fedc-4bf4-5d43-9d81-281847f83098")
+	)
+	(text "L6  (PWR1): +1.0V_INT (30A Solid Copper Pour) + VCCPINT / VCCBRAM"
+		(exclude_from_sim no)
+		(at 20.32 200.65 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "b1085df2-76b5-50bb-a538-9a45ca45c7b2")
+	)
+	(text "PL Memory:    2 GB 32-bit DDR3L @ 1.35V (Bank 33/34, 2x MT41K512M16HA-125, A15=G7 + TPS51200 #2)"
+		(exclude_from_sim no)
+		(at 20.32 48.26 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "b5b14d4a-1099-5f50-80e8-27234de83a3e")
+	)
+	(text "Type-C #1:    Debug Only — FT2232HQ (JTAG+UART) + 93LC56BT-I/OT + 2x SN74AXC4T774 (Ioff Isolated)"
+		(exclude_from_sim no)
+		(at 20.32 78.74 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "b693aa29-a6a5-5650-bbf2-b72838a55a52")
+	)
+	(text "Type-C #2:    Standalone Power — CH224K USB-PD 12V/3A (5V fallback), 1k VDD / 10k VBUS"
+		(exclude_from_sim no)
+		(at 20.32 88.9 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "bba99958-1e19-50bb-ad43-9bd67db46b1f")
+	)
+	(text "Step 3:  2V0_PG -> SY8388ARHC #2 (8A) -> +1.35V_DDR (PS+PL DDR3L) -> 1V35_PG -> 2x TPS51200 (0.675V)"
+		(exclude_from_sim no)
+		(at 213.36 68.58 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "bbcdc7c6-7119-5d8c-9f8c-bf852f7b9ede")
+	)
+	(text "L8  (GND3): Solid Reference Ground Plane 3"
+		(exclude_from_sim no)
+		(at 20.32 219.95 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "bef7e2db-3717-5a2f-b94b-0848f9a7c47f")
+	)
+	(text "1. CORE BOARD SPECIFICATION SUMMARY (V1.0 LOCKED)"
+		(exclude_from_sim no)
+		(at 17.78 19.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "c2a007f4-ade2-5bb8-931d-fea309773dcf")
+	)
+	(text "[PASS] LM74800-Q1 OVP = 105k/10k (14.15V typ, 14.87V max) < TPS53355 15.0V VIN max!"
+		(exclude_from_sim no)
+		(at 213.36 160.528 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "ce6b888e-ee67-5cc1-8040-06619c6d23e1")
+	)
+	(text "Step 4:  1V35_PG -> SY8388ARHC #3 (8A) -> +3.3V_SYS (Bank0/500/HR/QSPI/PHY/eMMC) -> 3V3_PG"
+		(exclude_from_sim no)
+		(at 213.36 78.74 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "d9261cfe-6eef-52db-af01-11f15eb418dc")
+	)
+	(text "Step 6:  MGTAVCC_PG -> TPS62130ARGTR #2 (0.1% FB + pi-filter) -> MGTAVTT (1.20V +/-2.5%) -> SYS_PG"
+		(exclude_from_sim no)
+		(at 213.36 99.06 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "e122c3c2-d535-5539-a559-29247a97ebdc")
+	)
+	(text "[PASS] TPS70933DBVR: EN(3)=NC floating (internal 300nA PU; NEVER tie EN to 12V > 6.5V max!)"
+		(exclude_from_sim no)
+		(at 213.36 176.784 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "e34b5221-2dd3-567b-9e6c-49fd270f32fa")
+	)
+	(text "L11 (GND4): Solid Reference Ground Plane 4"
+		(exclude_from_sim no)
+		(at 20.32 248.9 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "e70631c8-07e2-51c7-88e4-0369f915187b")
+	)
+	(text "[PASS] QSPI: MUST populate 3.3V W25Q256JVEIQ (JV), NEVER 1.8V W25Q256JWEIQ (JW)!"
+		(exclude_from_sim no)
+		(at 213.36 225.552 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "e93e9048-9255-5999-99bf-7eb6745e7623")
+	)
+	(text "L12 (Bot):  BGA Decoupling Matrix, 4x FX10A-144 BTB (1.5mm Poka-Yoke Offset), FT2232HQ"
+		(exclude_from_sim no)
+		(at 20.32 258.55 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "fda9228a-4ad4-5ce6-8dbd-068e8359316f")
+	)
+	(text "Storage:      32 MB QSPI Flash (W25Q256JVEIQ, 3.3V!) + 8 GB eMMC 5.1 (KLM8G1GETF-B041, 1.8V SD1)"
+		(exclude_from_sim no)
+		(at 20.32 58.42 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "ff8af07d-e5eb-5680-b648-9883b77b8304")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
 )

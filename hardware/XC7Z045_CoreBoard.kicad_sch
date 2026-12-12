@@ -1,155 +1,884 @@
 (kicad_sch
-  (version 20260306)
-  (generator "eeschema")
-  (generator_version "10.0")
-  (uuid "be2c3cd7-7940-53c9-b315-84aa2f07f454")
-  (paper "A3")
-  (title_block
-    (title "XC7Z045-2FFG900I Flagship SoM — Top Hierarchy")
-    (date "2026-12-12")
-    (rev "V1.0")
-    (company "XC7Z045-2FFG900I Flagship SoM")
-    (comment 1 "KiCad 10 | 12-Layer VIPPO | PS 1GB + PL 2GB DDR3L | 16x GTX | 4x FX10A-144")
-    (comment 2 "Sheet 1 of 13")
-  )
-  (lib_symbols
-
-  )
-  (text "XC7Z045-2FFG900I FLAGSHIP STANDALONE CORE BOARD (SoM) — TOP-LEVEL HIERARCHY" (exclude_from_sim no) (at 20.32 17.78 0) (effects (font (size 2.8 2.8) bold) (justify left)) (uuid "cff793d8-b269-5879-a943-a4294bb7ef81"))
-  (text "All 12 modular schematic pages use Global Power Symbols & Global Signal Labels for clean cross-sheet connectivity." (exclude_from_sim no) (at 20.32 24.13 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "e818bf33-b224-55e4-a70c-964e41100206"))
-  (text "Official Datasheet Audited: DS191 | UG471 | UG476 | xc7z045ffg900pkg.txt (0 err) | SLUSAE5G | SNOSD95C | SLVSAG7F | SLUS812E | CH224DS1 | DS21794G" (exclude_from_sim no) (at 20.32 29.21 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "5d8b9a1a-17db-54bf-ad8c-bf94c0e4d614"))
-  (sheet (at 22.86 45.72) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "0e63ec19-bdc7-5746-bca9-11c07db81b1d")
-    (property "Sheetname" "01_Block_Notes" (at 22.86 44.45 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "01_Block_Notes.kicad_sch" (at 22.86 100.584 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "2")) ))
-  )
-  (text "System Spec, Power Sequence & 12L" (exclude_from_sim no) (at 25.4 55.88 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "fafc30c6-805e-5708-ba6f-562bc034f34c"))
-  (text "Stackup" (exclude_from_sim no) (at 25.4 60.96 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "37cd4819-1684-5e7a-853b-ab43bf41d7d1"))
-  (sheet (at 116.84 45.72) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "f7245e94-e7ef-56a0-ace3-30bafb883236")
-    (property "Sheetname" "02_Dual_TypeC_PowerMux" (at 116.84 44.45 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "02_Dual_TypeC_PowerMux.kicad_sch" (at 116.84 100.584 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "3")) ))
-  )
-  (text "Type-C PD 12V (CH224K) & Dual" (exclude_from_sim no) (at 119.38 55.88 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "e5247edf-e463-52ea-9c0b-5dba4bb49ae9"))
-  (text "LM74800 Mux" (exclude_from_sim no) (at 119.38 60.96 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "a122f07a-d22b-5a3c-9f0f-022a3eb0919d"))
-  (sheet (at 210.82 45.72) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "1ce483d4-46af-5f12-b4a6-339468efa152")
-    (property "Sheetname" "03_Core_GTX_Power" (at 210.82 44.45 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "03_Core_GTX_Power.kicad_sch" (at 210.82 100.584 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "4")) ))
-  )
-  (text "8-Rail 30A Power Tree, PG Chain &" (exclude_from_sim no) (at 213.36 55.88 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "887786a4-a389-5b22-a2da-bc4846b3295e"))
-  (text "POR Reset" (exclude_from_sim no) (at 213.36 60.96 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "123c6cc4-ff61-595a-b67c-c0fc64d907ba"))
-  (sheet (at 304.8 45.72) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "bf27e493-b05d-5a88-9872-40bbeceec1d0")
-    (property "Sheetname" "04_FT2232_Debug_Iso" (at 304.8 44.45 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "04_FT2232_Debug_Iso.kicad_sch" (at 304.8 100.584 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "5")) ))
-  )
-  (text "Type-C Debug (FT2232HQ + 93LC56 +" (exclude_from_sim no) (at 307.34 55.88 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "0c6fc5ba-75cd-51a6-8315-a5a277de6fed"))
-  (text "Ioff Iso)" (exclude_from_sim no) (at 307.34 60.96 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "89947286-dfd2-59ba-b0bd-a7d405335d01"))
-  (sheet (at 22.86 116.84) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "4269b413-13da-59b7-8ff9-2a0d378d2b5d")
-    (property "Sheetname" "05_PS_MIO_QSPI_eMMC" (at 22.86 115.57 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "05_PS_MIO_QSPI_eMMC.kicad_sch" (at 22.86 171.704 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "6")) ))
-  )
-  (text "PS Bank 0/500/501, 32MB QSPI & 8GB" (exclude_from_sim no) (at 25.4 127 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "3e1c16c3-1826-5773-bd81-c0ff6640c9aa"))
-  (text "eMMC" (exclude_from_sim no) (at 25.4 132.08 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "2841d3f4-efa4-5e2c-a575-bb86a792f57b"))
-  (sheet (at 116.84 116.84) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "502ae41b-3a54-5abc-91c7-d41c5e2e28c0")
-    (property "Sheetname" "06_Gigabit_PHY" (at 116.84 115.57 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "06_Gigabit_PHY.kicad_sch" (at 116.84 171.704 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "7")) ))
-  )
-  (text "Gigabit PHY (YT8521SC RGMII 1.8V" (exclude_from_sim no) (at 119.38 127 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "57d46402-8931-5ff0-932a-3c6e8d167ab8"))
-  (text "-> CN1)" (exclude_from_sim no) (at 119.38 132.08 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "2528e205-d969-500b-879e-555b45f1356b"))
-  (sheet (at 210.82 116.84) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "16344849-2198-5e7d-80a3-8bb84fe7a05b")
-    (property "Sheetname" "07_PS_DDR3_1GB" (at 210.82 115.57 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "07_PS_DDR3_1GB.kicad_sch" (at 210.82 171.704 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "8")) ))
-  )
-  (text "PS 1GB 32-bit DDR3L (Bank 502 + 2x" (exclude_from_sim no) (at 213.36 127 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "b3b5575d-cdc1-587f-982d-95ff5b3073ed"))
-  (text "x16)" (exclude_from_sim no) (at 213.36 132.08 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "aed495ec-ef39-5df4-b983-de8b481c7500"))
-  (sheet (at 304.8 116.84) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "706fdc6e-5c39-5ae9-8b51-57ede67f6160")
-    (property "Sheetname" "08_PL_DDR3_2GB" (at 304.8 115.57 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "08_PL_DDR3_2GB.kicad_sch" (at 304.8 171.704 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "9")) ))
-  )
-  (text "PL 2GB 32-bit DDR3L (Bank 33/34," (exclude_from_sim no) (at 307.34 127 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "5d4ad422-1270-5a31-ae7a-96ca79cdacd1"))
-  (text "A15=G7)" (exclude_from_sim no) (at 307.34 132.08 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "15339eb0-806a-5993-9f58-230a1c6d9904"))
-  (sheet (at 22.86 187.96) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "d6543d36-6f5a-5167-8212-1f2bca7075a7")
-    (property "Sheetname" "09_PL_Bank35_HR_Banks" (at 22.86 186.69 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "09_PL_Bank35_HR_Banks.kicad_sch" (at 22.86 242.824 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "10")) ))
-  )
-  (text "PL User IOs: Bank 35 HP + Bank" (exclude_from_sim no) (at 25.4 198.12 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "ce9a3f5a-2d2b-55ea-85c8-ab6455b3679b"))
-  (text "9..13 HR" (exclude_from_sim no) (at 25.4 203.2 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "80b2067a-ef5a-562b-89df-a74ff9c54d62"))
-  (sheet (at 116.84 187.96) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "ec03b543-5f83-53da-aca1-511e2366134d")
-    (property "Sheetname" "10_PL_GTX_Quads" (at 116.84 186.69 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "10_PL_GTX_Quads.kicad_sch" (at 116.84 242.824 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "11")) ))
-  )
-  (text "PL 16x 12.5G GTX Quads 109..112 &" (exclude_from_sim no) (at 119.38 198.12 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "c9458403-e220-5d6a-b1a8-5edfc131be7f"))
-  (text "RCAL" (exclude_from_sim no) (at 119.38 203.2 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "7bf70cd9-76bf-51d4-9845-017ac8fad586"))
-  (sheet (at 210.82 187.96) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "d3ca674b-175b-51f0-9692-1d1406a77f4e")
-    (property "Sheetname" "11_BTB_Connectors" (at 210.82 186.69 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "11_BTB_Connectors.kicad_sch" (at 210.82 242.824 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "12")) ))
-  )
-  (text "4x FX10A-144 High-Speed BTB (576" (exclude_from_sim no) (at 213.36 198.12 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "9f00adb9-2265-581d-9633-2207dfed05d3"))
-  (text "Pin)" (exclude_from_sim no) (at 213.36 203.2 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "dfd1d60b-fea4-5e34-95f7-c5c3a9f973c4"))
-  (sheet (at 304.8 187.96) (size 81.28 53.34)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-    (stroke (width 0.254) (type solid) (color 40 90 160 1))
-    (fill (color 238 245 255 0.6))
-    (uuid "83067730-bcf0-5892-8d56-65ff943fb433")
-    (property "Sheetname" "12_Zynq_Power_Decoupling" (at 304.8 186.69 0) (effects (font (size 1.6 1.6) bold) (justify left bottom)))
-    (property "Sheetfile" "12_Zynq_Power_Decoupling.kicad_sch" (at 304.8 242.824 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "XC7Z045_CoreBoard" (path "/be2c3cd7-7940-53c9-b315-84aa2f07f454" (page "13")) ))
-  )
-  (text "XC7Z045 Power, 158x GND &" (exclude_from_sim no) (at 307.34 198.12 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "80cfb9cf-8c55-5647-87be-4b5afae2978e"))
-  (text "Decoupling" (exclude_from_sim no) (at 307.34 203.2 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "39ae8e85-6317-5d7d-81c4-ede6f4d85dae"))
-  (sheet_instances (path "/" (page "1")))
-  (embedded_fonts no)
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "be2c3cd7-7940-53c9-b315-84aa2f07f454")
+	(paper "A3")
+	(title_block
+		(title "XC7Z045-2FFG900I Flagship SoM — Top Hierarchy")
+		(date "2026-12-12")
+		(rev "V1.0")
+		(company "XC7Z045-2FFG900I Flagship SoM")
+		(comment 1 "KiCad 10 | 12-Layer VIPPO | PS 1GB + PL 2GB DDR3L | 16x GTX | 4x FX10A-144")
+		(comment 2 "Sheet 1 of 13")
+	)
+	(lib_symbols)
+	(text "Type-C Debug (FT2232HQ + 93LC56 +"
+		(exclude_from_sim no)
+		(at 307.34 55.88 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "0c6fc5ba-75cd-51a6-8315-a5a277de6fed")
+	)
+	(text "POR Reset"
+		(exclude_from_sim no)
+		(at 213.36 60.96 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "123c6cc4-ff61-595a-b67c-c0fc64d907ba")
+	)
+	(text "A15=G7)"
+		(exclude_from_sim no)
+		(at 307.34 132.08 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "15339eb0-806a-5993-9f58-230a1c6d9904")
+	)
+	(text "-> CN1)"
+		(exclude_from_sim no)
+		(at 119.38 132.08 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "2528e205-d969-500b-879e-555b45f1356b")
+	)
+	(text "eMMC"
+		(exclude_from_sim no)
+		(at 25.4 132.08 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "2841d3f4-efa4-5e2c-a575-bb86a792f57b")
+	)
+	(text "Stackup"
+		(exclude_from_sim no)
+		(at 25.4 60.96 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "37cd4819-1684-5e7a-853b-ab43bf41d7d1")
+	)
+	(text "Decoupling"
+		(exclude_from_sim no)
+		(at 307.34 203.2 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "39ae8e85-6317-5d7d-81c4-ede6f4d85dae")
+	)
+	(text "PS Bank 0/500/501, 32MB QSPI & 8GB"
+		(exclude_from_sim no)
+		(at 25.4 127 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "3e1c16c3-1826-5773-bd81-c0ff6640c9aa")
+	)
+	(text "Gigabit PHY (YT8521SC RGMII 1.8V"
+		(exclude_from_sim no)
+		(at 119.38 127 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "57d46402-8931-5ff0-932a-3c6e8d167ab8")
+	)
+	(text "PL 2GB 32-bit DDR3L (Bank 33/34,"
+		(exclude_from_sim no)
+		(at 307.34 127 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "5d4ad422-1270-5a31-ae7a-96ca79cdacd1")
+	)
+	(text "Official Datasheet Audited: DS191 | UG471 | UG476 | xc7z045ffg900pkg.txt (0 err) | SLUSAE5G | SNOSD95C | SLVSAG7F | SLUS812E | CH224DS1 | DS21794G"
+		(exclude_from_sim no)
+		(at 20.32 29.21 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "5d8b9a1a-17db-54bf-ad8c-bf94c0e4d614")
+	)
+	(text "RCAL"
+		(exclude_from_sim no)
+		(at 119.38 203.2 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "7bf70cd9-76bf-51d4-9845-017ac8fad586")
+	)
+	(text "9..13 HR"
+		(exclude_from_sim no)
+		(at 25.4 203.2 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "80b2067a-ef5a-562b-89df-a74ff9c54d62")
+	)
+	(text "XC7Z045 Power, 158x GND &"
+		(exclude_from_sim no)
+		(at 307.34 198.12 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "80cfb9cf-8c55-5647-87be-4b5afae2978e")
+	)
+	(text "8-Rail 30A Power Tree, PG Chain &"
+		(exclude_from_sim no)
+		(at 213.36 55.88 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "887786a4-a389-5b22-a2da-bc4846b3295e")
+	)
+	(text "Ioff Iso)"
+		(exclude_from_sim no)
+		(at 307.34 60.96 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "89947286-dfd2-59ba-b0bd-a7d405335d01")
+	)
+	(text "4x FX10A-144 High-Speed BTB (576"
+		(exclude_from_sim no)
+		(at 213.36 198.12 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "9f00adb9-2265-581d-9633-2207dfed05d3")
+	)
+	(text "LM74800 Mux"
+		(exclude_from_sim no)
+		(at 119.38 60.96 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "a122f07a-d22b-5a3c-9f0f-022a3eb0919d")
+	)
+	(text "x16)"
+		(exclude_from_sim no)
+		(at 213.36 132.08 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "aed495ec-ef39-5df4-b983-de8b481c7500")
+	)
+	(text "PS 1GB 32-bit DDR3L (Bank 502 + 2x"
+		(exclude_from_sim no)
+		(at 213.36 127 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "b3b5575d-cdc1-587f-982d-95ff5b3073ed")
+	)
+	(text "PL 16x 12.5G GTX Quads 109..112 &"
+		(exclude_from_sim no)
+		(at 119.38 198.12 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "c9458403-e220-5d6a-b1a8-5edfc131be7f")
+	)
+	(text "PL User IOs: Bank 35 HP + Bank"
+		(exclude_from_sim no)
+		(at 25.4 198.12 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "ce9a3f5a-2d2b-55ea-85c8-ab6455b3679b")
+	)
+	(text "XC7Z045-2FFG900I FLAGSHIP STANDALONE CORE BOARD (SoM) — TOP-LEVEL HIERARCHY"
+		(exclude_from_sim no)
+		(at 20.32 17.78 0)
+		(effects
+			(font
+				(size 2.8 2.8)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "cff793d8-b269-5879-a943-a4294bb7ef81")
+	)
+	(text "Pin)"
+		(exclude_from_sim no)
+		(at 213.36 203.2 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "dfd1d60b-fea4-5e34-95f7-c5c3a9f973c4")
+	)
+	(text "Type-C PD 12V (CH224K) & Dual"
+		(exclude_from_sim no)
+		(at 119.38 55.88 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "e5247edf-e463-52ea-9c0b-5dba4bb49ae9")
+	)
+	(text "All 12 modular schematic pages use Global Power Symbols & Global Signal Labels for clean cross-sheet connectivity."
+		(exclude_from_sim no)
+		(at 20.32 24.13 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "e818bf33-b224-55e4-a70c-964e41100206")
+	)
+	(text "System Spec, Power Sequence & 12L"
+		(exclude_from_sim no)
+		(at 25.4 55.88 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "fafc30c6-805e-5708-ba6f-562bc034f34c")
+	)
+	(sheet
+		(at 22.86 45.72)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "0e63ec19-bdc7-5746-bca9-11c07db81b1d")
+		(property "Sheetname" "01_Block_Notes"
+			(at 22.86 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_Block_Notes.kicad_sch"
+			(at 22.86 100.584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210.82 116.84)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "16344849-2198-5e7d-80a3-8bb84fe7a05b")
+		(property "Sheetname" "07_PS_DDR3_1GB"
+			(at 210.82 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "07_PS_DDR3_1GB.kicad_sch"
+			(at 210.82 171.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210.82 45.72)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "1ce483d4-46af-5f12-b4a6-339468efa152")
+		(property "Sheetname" "03_Core_GTX_Power"
+			(at 210.82 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_Core_GTX_Power.kicad_sch"
+			(at 210.82 100.584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 116.84)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "4269b413-13da-59b7-8ff9-2a0d378d2b5d")
+		(property "Sheetname" "05_PS_MIO_QSPI_eMMC"
+			(at 22.86 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_PS_MIO_QSPI_eMMC.kicad_sch"
+			(at 22.86 171.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 116.84)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "502ae41b-3a54-5abc-91c7-d41c5e2e28c0")
+		(property "Sheetname" "06_Gigabit_PHY"
+			(at 116.84 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_Gigabit_PHY.kicad_sch"
+			(at 116.84 171.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 304.8 116.84)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "706fdc6e-5c39-5ae9-8b51-57ede67f6160")
+		(property "Sheetname" "08_PL_DDR3_2GB"
+			(at 304.8 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "08_PL_DDR3_2GB.kicad_sch"
+			(at 304.8 171.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 304.8 187.96)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "83067730-bcf0-5892-8d56-65ff943fb433")
+		(property "Sheetname" "12_Zynq_Power_Decoupling"
+			(at 304.8 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "12_Zynq_Power_Decoupling.kicad_sch"
+			(at 304.8 242.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 304.8 45.72)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "bf27e493-b05d-5a88-9872-40bbeceec1d0")
+		(property "Sheetname" "04_FT2232_Debug_Iso"
+			(at 304.8 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_FT2232_Debug_Iso.kicad_sch"
+			(at 304.8 100.584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210.82 187.96)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "d3ca674b-175b-51f0-9692-1d1406a77f4e")
+		(property "Sheetname" "11_BTB_Connectors"
+			(at 210.82 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "11_BTB_Connectors.kicad_sch"
+			(at 210.82 242.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 187.96)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "d6543d36-6f5a-5167-8212-1f2bca7075a7")
+		(property "Sheetname" "09_PL_Bank35_HR_Banks"
+			(at 22.86 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "09_PL_Bank35_HR_Banks.kicad_sch"
+			(at 22.86 242.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 187.96)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "ec03b543-5f83-53da-aca1-511e2366134d")
+		(property "Sheetname" "10_PL_GTX_Quads"
+			(at 116.84 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "10_PL_GTX_Quads.kicad_sch"
+			(at 116.84 242.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 45.72)
+		(size 81.28 53.34)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 40 90 160 1)
+		)
+		(fill
+			(color 238 245 255 0.6)
+		)
+		(uuid "f7245e94-e7ef-56a0-ace3-30bafb883236")
+		(property "Sheetname" "02_Dual_TypeC_PowerMux"
+			(at 116.84 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_Dual_TypeC_PowerMux.kicad_sch"
+			(at 116.84 100.584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "XC7Z045_CoreBoard"
+				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )
