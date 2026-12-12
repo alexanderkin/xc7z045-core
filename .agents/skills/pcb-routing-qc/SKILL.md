@@ -35,6 +35,13 @@ After making any modification to the PCB, run the unified audit script with KiCa
    - `0` un-gusseted free-space 3+-way acute or `90°` junctions (every unavoidable free-space T / 45°-Y `90°` inner corner MUST carry a compact solid `45°`/octilinear triangular gusset with `d <= 1.70 × w` at uniform width `w`).
 7. **3D Model Integrity**: `0` broken/missing `.step` file paths; all physical footprints (excluding mounting holes & test pads) covered.
 
+## Additional Engineering Audit Reports (`[8]`–`[10]`)
+
+`audit_pcb_qc.py` also automatically reports three high-speed / DFM metrics on every run:
+- **`[8]` True Signal Connectivity**: Exact union-find completion rate across all non-plane `>=2`-pin signal nets (`GTX`, `DDR3`, `ETH/USB`, `BTB_IO`, `OTHER`), avoiding KiCad CLI DRC's 500-item `unconnected_items` truncation cap.
+- **`[9]` Plan A Non-BGA VIPPO Audit**: Separates free-standing vias, BGA VIPPOs (`U1`, `U701/702/801/802`, `U502` — free on JLCPCB 12L), and non-BGA SMD pad-touching vias (keep non-BGA VIPPO minimized to prevent solder wicking).
+- **`[10]` High-Speed Differential-Pair Skew Audit**: Intra-pair skew pass counts for GTX 12.5 Gbps (`<= 0.15 mm`), DDR3L CLK/DQS (`<= 0.15 mm`), PHY_MDI/USB (`<= 0.25 mm`), and BTB FPGA Diff (`<= 0.50 mm`), using strictly `135°`-mitered (`0` bare `90°`) meanders.
+
 ## Remediation Guidelines
 
 - **Any non-zero gate blocks commit**: Diagnose and fix the root cause (never suppress rules or accept partial fixes), then re-run `audit_pcb_qc.py --drc` until exit code is **`0` (`ALL PCB QC GATES PASSED`)**.

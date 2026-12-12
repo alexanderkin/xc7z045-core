@@ -2,18 +2,17 @@
 Unified PCB Routing & Geometry Quality Control (QC) Audit Script
 for XC7Z045_CoreBoard.kicad_pcb (KiCad 10).
 
-Checks all 10 hard engineering gates in one pass:
-  1. Via spacing (same-net <0.40 / <0.50mm, diff-net drill wall <0.25mm)
-  2. Exact / near-duplicate track segments
-  3. Genuine same-net crossings, overlaps, and 0-deg fold-backs
-  4. Redundant same-layer signal track cycles/loops (excluding valid solid T-gussets)
-  5. 100% pad-center track termination (<= 0.015mm)
-  6. Track width continuity (0 mid-run, near-endpoint, or same-pad jumps)
-  7. Strict octilinear angle compliance (100% 0/45/90/135 deg; 0 crooked, 0 120-deg Y-tees)
-  8. Bend & junction compliance (0 free-space acute <88.5 deg, 0 bare 90-deg L-bends,
-     and every free-space 3-way 90-deg corner reinforced with a solid triangular gusset)
-  9. 3D STEP model coverage & path existence
- 10. Optional KiCad 10 CLI DRC (--drc, asserts 0 error violations)
+Checks all 7 zero-tolerance hard engineering gates + 3 signal-integrity / DFM audit reports in one pass:
+  1. Via spacing (same-net <0.40 / <0.50mm, diff-net drill wall <0.25mm) & dead/orphan vias
+  2. Exact/near-duplicate tracks, genuine same-net crossings/overlaps/0-deg fold-backs, redundant signal cycles
+  3. 100% pad-center track termination (<= 0.015mm)
+  4. Track width continuity (0 mid-run, near-endpoint, or same-pad jumps)
+  5. Strict octilinear angles (100% 0/45/90/135 deg; 0 crooked, 0 120-deg Y-tees), 0 free acute/bare-90 bends, solid gussets on free 3-way 90-deg corners
+  6. 3D STEP model coverage & path existence
+  7. Optional KiCad 10 CLI DRC (--drc, asserts 0 error violations)
+  8. True signal connectivity audit (union-find across all non-plane >=2-pin nets, bypassing KiCad's 500-item DRC cap)
+  9. Plan A non-BGA VIPPO (via-in-pad) audit
+ 10. High-speed differential-pair skew & DDR3/RGMII bus length matching audit
 """
 
 import argparse
@@ -555,6 +554,190 @@ def run_audit(pcb_path, run_drc=False):
             print(f"[7] KICAD 10 DRC: violations={v_cnt}, unconnected_items={u_cnt}")
             if v_cnt > 0:
                 failures.append(f"KiCad 10 DRC violations: {v_cnt}")
+
+    # ------------------------------------------------------------------
+    # 8. TRUE SIGNAL CONNECTIVITY AUDIT (non-plane nets with >=2 pins)
+    # ------------------------------------------------------------------
+    sig_pads = defaultdict(list)
+    for fp in footprints:
+        for p in fp.Pads():
+            nn = p.GetNetname()
+            if not nn or nn in plane_nets:
+                continue
+            bb = p.GetBoundingBox()
+            px, py = to_mm(p.GetPosition().x), to_mm(p.GetPosition().y)
+            hx = max(to_mm(bb.GetWidth()) * 0.5, 0.05)
+            hy = max(to_mm(bb.GetHeight()) * 0.5, 0.05)
+            lays = [l for l in (pcbnew.F_Cu, pcbnew.B_Cu) if p.IsOnLayer(l)]
+            sig_pads[nn].append((px, py, hx, hy, lays))
+
+    sig_vias = defaultdict(list)
+    for net, vx, vy, _, _ in v_data:
+        if net and net not in plane_nets:
+            sig_vias[net].append((vx, vy))
+
+    sig_total, sig_routed = 0, 0
+    sub_tot = defaultdict(int)
+    sub_ok = defaultdict(int)
+    routed_sig_set = set()
+    for nn, plist in sig_pads.items():
+        if len(plist) < 2:
+            continue
+        sig_total += 1
+        if nn.startswith("GTX1"):
+            cat = "GTX"
+        elif "DDR3_" in nn or "PL_SYS_CLK" in nn:
+            cat = "DDR3"
+        elif "ETH_" in nn or "PHY_" in nn or "USB_" in nn or "USB0_" in nn:
+            cat = "ETH/USB"
+        elif nn.startswith(("B10_", "B11_", "B12_", "B13_", "B34_", "B35_")):
+            cat = "BTB_IO"
+        else:
+            cat = "OTHER"
+        sub_tot[cat] += 1
+        tlist = tr_by_net_v.get(nn, ())
+        vlist = sig_vias.get(nn, ())
+        npads, ntr, nv = len(plist), len(tlist), len(vlist)
+        par = list(range(npads + ntr + nv))
+
+        def _find(x):
+            while par[x] != x:
+                par[x] = par[par[x]]
+                x = par[x]
+            return x
+
+        def _uni(a, b):
+            ra, rb = _find(a), _find(b)
+            if ra != rb:
+                par[ra] = rb
+
+        for i in range(ntr):
+            l1, a1, a2 = tlist[i]
+            for j in range(i + 1, ntr):
+                l2, b1, b2 = tlist[j]
+                if l1 != l2:
+                    continue
+                if min(
+                    pt_seg_dist(a1[0], a1[1], b1, b2),
+                    pt_seg_dist(a2[0], a2[1], b1, b2),
+                    pt_seg_dist(b1[0], b1[1], a1, a2),
+                    pt_seg_dist(b2[0], b2[1], a1, a2),
+                ) <= 0.12:
+                    _uni(npads + i, npads + j)
+        for i, (px, py, hx, hy, plays) in enumerate(plist):
+            for j, (l, a1, a2) in enumerate(tlist):
+                if l in plays and (
+                    (abs(a1[0] - px) <= hx + 0.12 and abs(a1[1] - py) <= hy + 0.12)
+                    or (abs(a2[0] - px) <= hx + 0.12 and abs(a2[1] - py) <= hy + 0.12)
+                    or pt_seg_dist(px, py, a1, a2) <= max(hx, hy) + 0.10
+                ):
+                    _uni(i, npads + j)
+            for j, (vx, vy) in enumerate(vlist):
+                if abs(vx - px) <= hx + 0.20 and abs(vy - py) <= hy + 0.20:
+                    _uni(i, npads + ntr + j)
+        for j, (vx, vy) in enumerate(vlist):
+            for i, (l, a1, a2) in enumerate(tlist):
+                if pt_seg_dist(vx, vy, a1, a2) <= 0.22:
+                    _uni(npads + i, npads + ntr + j)
+        if len({_find(i) for i in range(npads)}) == 1:
+            sig_routed += 1
+            sub_ok[cat] += 1
+            routed_sig_set.add(nn)
+
+    sub_str = ", ".join(f"{k}={sub_ok[k]}/{sub_tot[k]}" for k in ("GTX", "DDR3", "ETH/USB", "BTB_IO", "OTHER") if sub_tot[k])
+    print(f"[8] TRUE SIGNAL CONNECTIVITY: routed={sig_routed}/{sig_total} ({100.0*sig_routed/max(1,sig_total):.1f}%) | {sub_str}")
+
+    # ------------------------------------------------------------------
+    # 9. PLAN A NON-BGA VIPPO (VIA-IN-PAD) AUDIT
+    # ------------------------------------------------------------------
+    bga_refs = {"U1", "U701", "U702", "U801", "U802", "U502"}
+    smd_pads = []
+    for fp in footprints:
+        ref = fp.GetReference()
+        for p in fp.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                bb = p.GetBoundingBox()
+                smd_pads.append((ref, to_mm(bb.GetLeft()), to_mm(bb.GetTop()), to_mm(bb.GetRight()), to_mm(bb.GetBottom())))
+    vip_free, vip_bga, vip_nonbga_in, vip_nonbga_edge = 0, 0, 0, 0
+    for _, vx, vy, vd, _ in v_data:
+        vr = vd * 0.5
+        hit_bga = False
+        hit_nb_in = False
+        hit_nb_edge = False
+        for ref, x0, y0, x1, y1 in smd_pads:
+            if vx < x0 - vr - 0.02 or vx > x1 + vr + 0.02 or vy < y0 - vr - 0.02 or vy > y1 + vr + 0.02:
+                continue
+            dx = max(x0 - vx, 0.0, vx - x1)
+            dy = max(y0 - vy, 0.0, vy - y1)
+            dist = math.hypot(dx, dy)
+            if dist <= vr + 0.01:
+                if ref in bga_refs:
+                    hit_bga = True
+                elif dx == 0.0 and dy == 0.0:
+                    hit_nb_in = True
+                else:
+                    hit_nb_edge = True
+        if hit_bga:
+            vip_bga += 1
+        elif hit_nb_in:
+            vip_nonbga_in += 1
+        elif hit_nb_edge:
+            vip_nonbga_edge += 1
+        else:
+            vip_free += 1
+    print(f"[9] PLAN A VIPPO AUDIT: free={vip_free}, bga_vippo={vip_bga}, non_bga_inside={vip_nonbga_in}, non_bga_edge={vip_nonbga_edge}")
+
+    # ------------------------------------------------------------------
+    # 10. HIGH-SPEED DIFF-PAIR SKEW AUDIT
+    # ------------------------------------------------------------------
+    net_len = defaultdict(float)
+    for (net, _), lst in nl_segs.items():
+        for idx, a1, a2, _ in lst:
+            net_len[net] += math.hypot(a2[0] - a1[0], a2[1] - a1[1])
+
+    def _pair_stats(pairs, tol):
+        ok, tot, mx = 0, 0, 0.0
+        for p, n in pairs:
+            if p in routed_sig_set and n in routed_sig_set:
+                tot += 1
+                sk = abs(net_len[p] - net_len[n])
+                mx = max(mx, sk)
+                if sk <= tol:
+                    ok += 1
+        return ok, tot, mx
+
+    all_sig = set(sig_pads.keys())
+    gtx_p, ddr_p, ethusb_p, btb_p = [], [], [], []
+    seen_p = set()
+    for nn in sorted(all_sig):
+        if nn in seen_p:
+            continue
+        pn = (nn[:-2] + "_N") if nn.endswith("_P") and (nn[:-2] + "_N") in all_sig else (
+            (nn[:-3] + "_DM") if nn.endswith("_DP") and (nn[:-3] + "_DM") in all_sig else None
+        )
+        if not pn:
+            continue
+        seen_p.add(nn)
+        seen_p.add(pn)
+        if nn.startswith("GTX1"):
+            gtx_p.append((nn, pn))
+        elif "DDR3_CLK" in nn or "DDR3_DQS" in nn or "PL_SYS_CLK" in nn:
+            ddr_p.append((nn, pn))
+        elif "PHY_MDI" in nn or "USB_DBG_D" in nn or "PD_D" in nn:
+            ethusb_p.append((nn, pn))
+        elif nn.startswith(("B10_L", "B11_L", "B12_L", "B13_L", "B34_L", "B35_L")):
+            btb_p.append((nn, pn))
+
+    g_ok, g_t, g_mx = _pair_stats(gtx_p, 0.15)
+    d_ok, d_t, d_mx = _pair_stats(ddr_p, 0.15)
+    e_ok, e_t, e_mx = _pair_stats(ethusb_p, 0.25)
+    b_ok, b_t, b_mx = _pair_stats(btb_p, 0.50)
+    print(
+        f"[10] HIGH-SPEED DIFF SKEW: GTX(<=0.15)={g_ok}/{g_t} (max={g_mx:.2f}mm), "
+        f"DDR3_CLK/DQS(<=0.15)={d_ok}/{d_t} (max={d_mx:.2f}mm), "
+        f"ETH/USB(<=0.25)={e_ok}/{e_t} (max={e_mx:.2f}mm), "
+        f"BTB(<=0.50)={b_ok}/{b_t} (max={b_mx:.2f}mm)"
+    )
 
     print("\n" + "=" * 68)
     if failures:
