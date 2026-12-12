@@ -181,6 +181,46 @@ def run_audit(pcb_path, run_drc=False):
     if same_overlap or same_close or diff_drill:
         failures.append(f"Via spacing violations: overlap={same_overlap}, close={same_close}, diff_drill={diff_drill}")
 
+    # Dead/orphan via check (0-layer floating vias or <=1-layer signal vias)
+    plane_nets = {
+        "GND", "+1.0V_INT", "+1.35V_DDR", "+1.8V_AUX", "+2.0V_AUXIO", "+3.3V_SYS",
+        "+3.3V_STBY", "3V3_USB", "VBUS_SYS", "V_BB_12V", "V_USBC_IN", "VCCPINT",
+        "VCCBRAM", "VCCADC", "MGTAVCC", "MGTAVTT", "MGTVCCAUX", "VADJ_12", "VADJ_13",
+        "PL_DDRVTT", "PS_DDRVTT", "PHY_VDDL", "PHY_AVDD33", "PHY_DVDD12",
+    }
+    tr_by_net_v = defaultdict(list)
+    for tr in tracks:
+        tr_by_net_v[tr.GetNetname()].append((tr.GetLayer(), (to_mm(tr.GetStart().x), to_mm(tr.GetStart().y)), (to_mm(tr.GetEnd().x), to_mm(tr.GetEnd().y))))
+    pads_by_net_v = defaultdict(list)
+    for fp in footprints:
+        for p in fp.Pads():
+            if not p.GetNetname():
+                continue
+            px, py = to_mm(p.GetPosition().x), to_mm(p.GetPosition().y)
+            sx, sy = to_mm(p.GetSize().x), to_mm(p.GetSize().y)
+            rot = p.GetOrientationDegrees() % 180
+            hx, hy = (sy * 0.5, sx * 0.5) if abs(rot - 90) < 45 else (sx * 0.5, sy * 0.5)
+            lays = [l for l in (pcbnew.F_Cu, pcbnew.B_Cu) if p.IsOnLayer(l)]
+            pads_by_net_v[p.GetNetname()].append((px, py, hx, hy, lays))
+    dead_sig_vias, orphan_plane_vias = 0, 0
+    for net, vx, vy, _, _ in v_data:
+        lays = set()
+        for lay, a, b in tr_by_net_v.get(net, ()):
+            if pt_seg_dist(vx, vy, a, b) <= 0.22:
+                lays.add(lay)
+        for px, py, hx, hy, plays in pads_by_net_v.get(net, ()):
+            if abs(vx - px) <= hx + 0.20 and abs(vy - py) <= hy + 0.20:
+                lays.update(plays)
+        if net in plane_nets or net.startswith("GND"):
+            if len(lays) == 0:
+                orphan_plane_vias += 1
+        else:
+            if len(lays) <= 1:
+                dead_sig_vias += 1
+    print(f"    DEAD/ORPHAN VIAS: dead_1lay_signal={dead_sig_vias}, floating_0lay_plane={orphan_plane_vias}")
+    if dead_sig_vias or orphan_plane_vias:
+        failures.append(f"Dead/orphan vias: dead_signal={dead_sig_vias}, floating_plane={orphan_plane_vias}")
+
     # ------------------------------------------------------------------
     # 2 & 3 & 4. DUPLICATES, GENUINE OVERLAPS/FOLDBACKS, SIGNAL CYCLES
     # ------------------------------------------------------------------

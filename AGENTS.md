@@ -16,6 +16,7 @@ These rules apply to all schematic, layout, and routing work in this repository 
 2. **Via Discipline & Cleanliness**:
    - `0` overlapping or close same-net vias (`>= 0.50 mm` center-to-center).
    - `0` close different-net drills (`>= 0.25 mm` drill-wall-to-drill-wall).
+   - **No Dead or Redundant Vias**: `0` single-layer dead-end signal vias (`<= 1` connected copper layer), `0` floating `0`-layer orphan vias, and prune unnecessary double-via layer hops / same-island duplicate vias.
    - **No Via-Bridging Same-Layer Pads**: Never drop vias to bridge two pads on the same layer when a clean direct same-layer trace fits.
    - **Minimize Pad-Touching Vias**: Pull vias off SMD pads wherever space permits; recognize built-in PTH thermal vias inside QFN/VTT IC exposed pads (e.g. `TPS51200` `U703`/`U803`) instead of piling redundant vias around them.
 3. **100% Pad-Center Termination**:
@@ -28,6 +29,7 @@ These rules apply to all schematic, layout, and routing work in this repository 
    - **Pure Octilinear Only (`0° / 45° / 90° / 135°`, 横平竖直 + 45°)**: `100%` of all track segments across all layers MUST be `0°`, `45°`, `90°`, or `135°` (`±1.5°`). Arbitrary off-angle lines AND `120°` (`30°/60°`) Y-tees are **strictly forbidden** (`0` allowed) because they break orthogonal/45° grid consistency.
    - **No Bare Right-Angle (`90°`) or Acute (`< 90°`) Bends**: `0` free-space `90°` L-corners (chamfer to `135°` miters) and `0` free-space acute bends (`< 88.5°`).
    - **Minimize 3-Way Junctions — Solid `45°` Triangular Gusset for Unavoidable T / 45°-Y Splits**: Avoid free-space 3-way junctions whenever direct pin-to-pin / pad-to-pad / via-branched routing fits. When a 3-way junction is unavoidable (e.g., two traces merging onto one pad centerline), route strictly orthogonal (`0°/90°` T-junction) or `45°` Y-fork and reinforce every inner `90°` corner with a **compact solid triangular gusset** (`d ≈ 1.45 × w <= 1.70 × w` at uniform track width `w`, ensuring 100% solid copper with zero hollow pinhole, `135°` outer transitions, zero width jumps, and minimal parasitic capacitance on high-speed nets).
+   - **Minimize Bends & Eliminate Short-Range Zigzags**: Keep traces as straight as possible (`0` redundant `180°` collinear splits; collapse short-distance multi-bend staircases into clean `1`–`2` segment octilinear runs whenever clearance permits).
    - **Clean QFN / Power-IC Fanout**: Opposite-side GND pads across a thermal EPAD must connect straight orthogonally through the EPAD (or cleanly via `135°` center pass-through); external vias must connect orthogonally (`0°/90°`) or via clean `H/V + 45°` (`135°` bend).
 6. **3D Mechanical & DRC Compliance**:
    - `100%` of physical components must have valid `.step` 3D models (`0` missing/broken paths; only mounting holes & flat test pads exempt).

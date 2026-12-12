@@ -24,7 +24,7 @@ After making any modification to the PCB, run the unified audit script with KiCa
 ## Checked Quality Gates (All Must Be `0` Violations)
 
 1. **KiCad 10 DRC (`--drc`)**: `0` error-severity violations (`kicad-cli pcb drc --severity-error`).
-2. **Via Spacing**: `0` overlapping/close same-net vias (`< 0.50 mm`), `0` diff-net close drills (`< 0.25 mm` drill wall).
+2. **Via Spacing & Cleanliness**: `0` overlapping/close same-net vias (`< 0.50 mm`), `0` diff-net close drills (`< 0.25 mm` drill wall), `0` dead single-layer signal vias, `0` floating `0`-layer orphan vias.
 3. **Duplicates & Overlaps**: `0` exact/near-duplicate tracks, `0` genuine same-net crossings/overlaps/`0°` fold-backs, `0` redundant same-layer signal cycles.
 4. **Pad-Center Termination**: `100%` of connected pads terminate within `<= 0.015 mm` of pad center (`0` off-center edge-grazing tracks).
 5. **Track Width Continuity**: `0` mid-run shared-vertex width jumps, `0` near-endpoint (`<= 0.25 mm`) mismatches, `0` same-pad mismatches; only high-current trunk nets (`GND`, `VBUS_SYS`, `+1.0V_INT`) may hold multi-island width tiers.
