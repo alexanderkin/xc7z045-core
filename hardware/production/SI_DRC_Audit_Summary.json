@@ -1,0 +1,103 @@
+{
+  "board_size_mm": "78.0 x 62.0",
+  "layers": 12,
+  "footprints": 535,
+  "segments": 24465,
+  "vias": 2847,
+  "zones": 24,
+  "segments_by_layer": {
+    "L1_TOP": 4783,
+    "L12_BOT_BTB_DECAP": 4808,
+    "L3_SIG1_GTX_PLDDR": 3815,
+    "L5_SIG2_GTX_PSDDR": 3677,
+    "L9_SIG3_FLYBY_MDI": 3546,
+    "L10_SIG4_HR_BTB": 3836
+  },
+  "gtx_pairs_total": 40,
+  "gtx_avg_skew_mm": 2.41,
+  "gtx_max_skew_mm": 18.29,
+  "gtx_top5_skews": [
+    [
+      "GTX111_CLK1",
+      33.19,
+      51.48,
+      18.29
+    ],
+    [
+      "GTX111_TX1",
+      27.04,
+      22.65,
+      4.38
+    ],
+    [
+      "GTX109_RX2",
+      39.19,
+      35.55,
+      3.64
+    ],
+    [
+      "GTX109_TX0",
+      32.62,
+      29.02,
+      3.6
+    ],
+    [
+      "GTX112_RX0",
+      33.33,
+      36.88,
+      3.55
+    ]
+  ],
+  "ps_ddr3_dq_lanes": {
+    "Byte0": {
+      "count": 8,
+      "min_mm": 12.23,
+      "max_mm": 21.65,
+      "span_mm": 9.42
+    },
+    "Byte1": {
+      "count": 8,
+      "min_mm": 12.3,
+      "max_mm": 19.35,
+      "span_mm": 7.05
+    },
+    "Byte2": {
+      "count": 8,
+      "min_mm": 8.34,
+      "max_mm": 19.63,
+      "span_mm": 11.29
+    },
+    "Byte3": {
+      "count": 8,
+      "min_mm": 9.17,
+      "max_mm": 14.85,
+      "span_mm": 5.68
+    }
+  },
+  "pl_ddr3_dq_lanes": {
+    "Byte0": {
+      "count": 8,
+      "min_mm": 17.77,
+      "max_mm": 38.6,
+      "span_mm": 20.83
+    },
+    "Byte1": {
+      "count": 8,
+      "min_mm": 16.89,
+      "max_mm": 36.93,
+      "span_mm": 20.04
+    },
+    "Byte2": {
+      "count": 6,
+      "min_mm": 11.8,
+      "max_mm": 55.72,
+      "span_mm": 43.92
+    },
+    "Byte3": {
+      "count": 7,
+      "min_mm": 11.91,
+      "max_mm": 41.89,
+      "span_mm": 29.98
+    }
+  }
+}

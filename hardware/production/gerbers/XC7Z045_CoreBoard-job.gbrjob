@@ -1,0 +1,331 @@
+{
+  "Header": {
+    "GenerationSoftware": {
+      "Vendor": "KiCad",
+      "Application": "Pcbnew",
+      "Version": "10.0.8"
+    },
+    "CreationDate": "2026-12-12T22:24:07+08:00"
+  },
+  "GeneralSpecs": {
+    "ProjectId": {
+      "Name": "XC7Z045_CoreBoard",
+      "GUID": "5843375a-3034-4355-9f43-6f7265426f61",
+      "Revision": "V1.0-PhaseB"
+    },
+    "Size": {
+      "X": 78.15,
+      "Y": 62.15
+    },
+    "LayerNumber": 12,
+    "BoardThickness": 1.6,
+    "Finish": "ENIG",
+    "ImpedanceControlled": true
+  },
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "PadToPad": 0.09,
+      "PadToTrack": 0.09,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.09,
+      "TrackToRegion": 0.15,
+      "RegionToRegion": 0.15
+    },
+    {
+      "Layers": "Inner",
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.09,
+      "TrackToRegion": 0.18,
+      "RegionToRegion": 0.18
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "Path": "XC7Z045_CoreBoard-L1_TOP.gtl",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L2_GND1.g1",
+      "FileFunction": "Copper,L2,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L3_SIG1_GTX_PLDDR.g2",
+      "FileFunction": "Copper,L3,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L4_GND2.g3",
+      "FileFunction": "Copper,L4,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L5_SIG2_GTX_PSDDR.g4",
+      "FileFunction": "Copper,L5,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L6_PWR1_1V0_30A.g5",
+      "FileFunction": "Copper,L6,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L7_PWR2_SPLIT.g6",
+      "FileFunction": "Copper,L7,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L8_GND3.g7",
+      "FileFunction": "Copper,L8,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L9_SIG3_FLYBY_MDI.g8",
+      "FileFunction": "Copper,L9,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L10_SIG4_HR_BTB.g9",
+      "FileFunction": "Copper,L10,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L11_GND4.g10",
+      "FileFunction": "Copper,L11,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-L12_BOT_BTB_DECAP.gbl",
+      "FileFunction": "Copper,L12,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-B_Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-F_Silkscreen.gto",
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-B_Silkscreen.gbo",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-F_Mask.gts",
+      "FileFunction": "SolderMask,Top",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-B_Mask.gbs",
+      "FileFunction": "SolderMask,Bot",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "XC7Z045_CoreBoard-Edge_Cuts.gm1",
+      "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    }
+  ],
+  "MaterialStackup": [
+    {
+      "Type": "Legend",
+      "Name": "Top Silk Screen"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Top Solder Paste"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Green",
+      "Thickness": 0.02,
+      "Name": "Top Solder Mask"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L1_TOP"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.076,
+      "Material": "FR4-1080",
+      "DielectricConstant": "3.91",
+      "LossTangent": "0.02",
+      "Name": "L1_TOP/L2_GND1",
+      "Notes": "Type: dielectric layer 1 (from L1_TOP to L2_GND1)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L2_GND1"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1,
+      "Material": "S1000-2M",
+      "DielectricConstant": "4.3",
+      "LossTangent": "0.018",
+      "Name": "L2_GND1/L3_SIG1_GTX_PLDDR",
+      "Notes": "Type: dielectric layer 2 (from L2_GND1 to L3_SIG1_GTX_PLDDR)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L3_SIG1_GTX_PLDDR"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.15,
+      "Material": "FR4-2116+1080",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
+      "Name": "L3_SIG1_GTX_PLDDR/L4_GND2",
+      "Notes": "Type: dielectric layer 3 (from L3_SIG1_GTX_PLDDR to L4_GND2)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L4_GND2"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1,
+      "Material": "S1000-2M",
+      "DielectricConstant": "4.3",
+      "LossTangent": "0.018",
+      "Name": "L4_GND2/L5_SIG2_GTX_PSDDR",
+      "Notes": "Type: dielectric layer 4 (from L4_GND2 to L5_SIG2_GTX_PSDDR)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L5_SIG2_GTX_PSDDR"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.12,
+      "Material": "FR4-2116",
+      "DielectricConstant": "4.16",
+      "LossTangent": "0.02",
+      "Name": "L5_SIG2_GTX_PSDDR/L6_PWR1_1V0_30A",
+      "Notes": "Type: dielectric layer 5 (from L5_SIG2_GTX_PSDDR to L6_PWR1_1V0_30A)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L6_PWR1_1V0_30A"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.2,
+      "Material": "S1000-2M",
+      "DielectricConstant": "4.3",
+      "LossTangent": "0.018",
+      "Name": "L6_PWR1_1V0_30A/L7_PWR2_SPLIT",
+      "Notes": "Type: dielectric layer 6 (from L6_PWR1_1V0_30A to L7_PWR2_SPLIT)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L7_PWR2_SPLIT"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.12,
+      "Material": "FR4-2116",
+      "DielectricConstant": "4.16",
+      "LossTangent": "0.02",
+      "Name": "L7_PWR2_SPLIT/L8_GND3",
+      "Notes": "Type: dielectric layer 7 (from L7_PWR2_SPLIT to L8_GND3)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L8_GND3"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1,
+      "Material": "S1000-2M",
+      "DielectricConstant": "4.3",
+      "LossTangent": "0.018",
+      "Name": "L8_GND3/L9_SIG3_FLYBY_MDI",
+      "Notes": "Type: dielectric layer 8 (from L8_GND3 to L9_SIG3_FLYBY_MDI)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L9_SIG3_FLYBY_MDI"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.15,
+      "Material": "FR4-2116+1080",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
+      "Name": "L9_SIG3_FLYBY_MDI/L10_SIG4_HR_BTB",
+      "Notes": "Type: dielectric layer 9 (from L9_SIG3_FLYBY_MDI to L10_SIG4_HR_BTB)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L10_SIG4_HR_BTB"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1,
+      "Material": "S1000-2M",
+      "DielectricConstant": "4.3",
+      "LossTangent": "0.018",
+      "Name": "L10_SIG4_HR_BTB/L11_GND4",
+      "Notes": "Type: dielectric layer 10 (from L10_SIG4_HR_BTB to L11_GND4)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L11_GND4"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.076,
+      "Material": "FR4-1080",
+      "DielectricConstant": "3.91",
+      "LossTangent": "0.02",
+      "Name": "L11_GND4/L12_BOT_BTB_DECAP",
+      "Notes": "Type: dielectric layer 11 (from L11_GND4 to L12_BOT_BTB_DECAP)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L12_BOT_BTB_DECAP"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Green",
+      "Thickness": 0.02,
+      "Name": "Bottom Solder Mask"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Bottom Solder Paste"
+    },
+    {
+      "Type": "Legend",
+      "Name": "Bottom Silk Screen"
+    }
+  ]
+}
