@@ -243,7 +243,7 @@
 		(uuid "0ed51b10-c873-4fc9-b58a-33e821d4084d")
 	)
 	(embedded_fonts no)
-	(model "hardware/libs/XC7Z045_CoreBoard.3dshapes/ESSOP-10_L4.9-W3.9-P1.0-LS6.0-TL-EP.wrl"
+	(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -251,7 +251,7 @@
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz 0 0 90)
 		)
 	)
 )

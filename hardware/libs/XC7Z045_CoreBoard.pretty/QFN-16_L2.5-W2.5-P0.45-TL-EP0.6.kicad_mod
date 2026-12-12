@@ -390,12 +390,12 @@
 		(uuid "338e6e46-077f-4f1b-bf7f-012b413de0d7")
 	)
 	(embedded_fonts no)
-	(model "hardware/libs/XC7Z045_CoreBoard.3dshapes/QFN-16_L2.5-W2.5-P0.45-TL-EP0.6.wrl"
+	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
 		(scale
-			(xyz 1 1 1)
+			(xyz 0.8333 0.8333 1)
 		)
 		(rotate
 			(xyz 0 0 0)

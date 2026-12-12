@@ -3554,16 +3554,6 @@
 	)
 	(wire
 		(pts
-			(xy 322.58 208.28) (xy 322.58 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1972611a-ddd6-455d-b632-78dad57ff356")
-	)
-	(wire
-		(pts
 			(xy 53.34 68.58) (xy 63.5 68.58)
 		)
 		(stroke
@@ -4224,16 +4214,6 @@
 	)
 	(wire
 		(pts
-			(xy 322.58 210.82) (xy 325.12 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d778ffc-c25e-4b7e-a4a8-7b8ddb2e8531")
-	)
-	(wire
-		(pts
 			(xy 281.94 73.66) (xy 276.86 73.66)
 		)
 		(stroke
@@ -4304,7 +4284,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 208.28) (xy 322.58 208.28)
+			(xy 307.34 208.28) (xy 325.12 208.28)
 		)
 		(stroke
 			(width 0)
@@ -8338,7 +8318,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470uF/25V_Poly"
+		(property "Value" "220uF/25V_Poly"
 			(at 60.96 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8349,7 +8329,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10.5"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-43_Kemet-X"
 			(at 58.42 254 0)
 			(hide yes)
 			(show_name no)
@@ -10732,7 +10712,7 @@
 	)
 	(symbol
 		(lib_id "XC7Z045_Lib:VBUS_SYS")
-		(at 325.12 210.82 0)
+		(at 325.12 208.28 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10742,7 +10722,7 @@
 		(dnp no)
 		(uuid "a33638b0-2d74-5c15-b000-cdd7acb3584c")
 		(property "Reference" "#PWR03036"
-			(at 322.58 212.09 0)
+			(at 327.66 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10753,7 +10733,7 @@
 			)
 		)
 		(property "Value" "VBUS_SYS"
-			(at 325.12 207.264 0)
+			(at 325.12 211.836 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10763,7 +10743,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 322.58 208.28 0)
+			(at 327.66 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10774,7 +10754,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 322.58 208.28 0)
+			(at 327.66 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10785,7 +10765,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 322.58 208.28 0)
+			(at 327.66 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11875,7 +11855,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470uF/25V_Poly"
+		(property "Value" "220uF/25V_Poly"
 			(at 38.1 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11886,7 +11866,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10.5"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-43_Kemet-X"
 			(at 35.56 254 0)
 			(hide yes)
 			(show_name no)

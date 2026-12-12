@@ -17328,8 +17328,13 @@
 		(uuid "646b8308-475e-5523-a177-c043286e3b00")
 	)
 	(wire
-		(pts (xy 257.81 208.28) (xy 250.19 208.28))
-		(stroke (width 0) (type default))
+		(pts
+			(xy 257.81 208.28) (xy 250.19 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "6eee539c-57f5-534e-abc3-e54a302d6bc7")
 	)
 	(wire
@@ -22371,36 +22376,60 @@
 			(at 261.62 210.566 90)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Value" "100R_1%_RCAL"
 			(at 261.62 212.598 90)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 261.62 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" "~"
 			(at 261.62 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Description" ""
 			(at 261.62 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(pin "1" (uuid "ad83f662-c321-54e1-9422-d3bd999ad857"))
-		(pin "2" (uuid "0f4d7c2e-afea-5413-a4da-5c085ac254f8"))
+		(pin "1"
+			(uuid "ad83f662-c321-54e1-9422-d3bd999ad857")
+		)
+		(pin "2"
+			(uuid "0f4d7c2e-afea-5413-a4da-5c085ac254f8")
+		)
 		(instances
 			(project "XC7Z045_CoreBoard"
 				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/ec03b543-5f83-53da-aca1-511e2366134d"
@@ -27974,35 +28003,57 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Value" "MGTAVTT"
 			(at 250.19 204.724 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Footprint" ""
 			(at 250.19 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" "~"
 			(at 250.19 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Description" ""
 			(at 250.19 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(pin "1" (uuid "dec7be66-91b4-54c8-98d5-aa9878e1b611"))
+		(pin "1"
+			(uuid "dec7be66-91b4-54c8-98d5-aa9878e1b611")
+		)
 		(instances
 			(project "XC7Z045_CoreBoard"
 				(path "/be2c3cd7-7940-53c9-b315-84aa2f07f454/ec03b543-5f83-53da-aca1-511e2366134d"

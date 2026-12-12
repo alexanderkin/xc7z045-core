@@ -490,7 +490,7 @@
 		(uuid "1a7faff4-debb-4c99-a7a2-e35b5823c11d")
 	)
 	(embedded_fonts no)
-	(model "hardware/libs/XC7Z045_CoreBoard.3dshapes/QFN-48_L6.0-W6.0-H0.5-P0.40-BL-EP4.8.wrl"
+	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-48-1EP_6x6mm_P0.4mm_EP4.45x4.45mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -498,7 +498,7 @@
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 180)
+			(xyz 0 0 0)
 		)
 	)
 )
