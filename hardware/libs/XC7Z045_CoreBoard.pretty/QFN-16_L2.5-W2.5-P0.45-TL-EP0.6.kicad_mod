@@ -7,146 +7,97 @@
 		(at 0 -5.218 0)
 		(layer "F.SilkS")
 		(uuid "6c163e12-4ec8-41cf-a639-cbab3cd2232c")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Value" "QFN-16_L2.5-W2.5-P0.45-TL-EP0.6"
 		(at 0 5.218 0)
 		(layer "F.Fab")
 		(uuid "1718206b-0c3f-4e6b-8f86-115413cbc8a6")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "cbd05cfc-758b-4783-8a37-90e635a2e0bd")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "Description" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "64578592-6dd8-49bd-8a41-359aa065cf2a")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "LCSC Part" "C5110279"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "bb762e58-63fa-4113-ac45-d02efc959373")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1.3 -1.32)
 		(end -0.98 -1.32)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "85d4cc31-61cc-4a24-8576-dbd88be60bdb")
 	)
 	(fp_line
 		(start -1.3 -1)
 		(end -1.3 -1.32)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "dc538da6-ee4e-4c8b-a345-7eea2a6aac3b")
 	)
 	(fp_line
 		(start -1.3 1.28)
 		(end -1.3 0.96)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "a84b9a62-713f-4639-a2c8-82d9f5e58648")
 	)
 	(fp_line
 		(start -0.98 1.28)
 		(end -1.3 1.28)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "a6765f38-b300-4c38-a097-719a71609cb8")
 	)
 	(fp_line
 		(start 0.98 -1.32)
 		(end 1.3 -1.32)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "d97b2e37-116e-4df8-8e30-405b7b238371")
 	)
 	(fp_line
 		(start 1.3 -1.32)
 		(end 1.3 -1)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "4ccacf46-4627-4a5d-8926-435548fa6dc0")
 	)
 	(fp_line
 		(start 1.3 0.96)
 		(end 1.3 1.28)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "820dea98-f609-4303-9d00-e4568c87f2da")
 	)
 	(fp_line
 		(start 1.3 1.28)
 		(end 0.98 1.28)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(layer "F.SilkS")
 		(uuid "f84fb579-f9b3-4cbd-b0d0-b2f45256c1e8")
 	)
 	(fp_circle
 		(center -1.7 -1.1)
 		(end -1.57 -1.1)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
+		(stroke (width 0.15) (type solid))
 		(fill no)
 		(layer "F.SilkS")
 		(uuid "d22e0215-d638-4806-b49c-5560297a3eba")
@@ -154,10 +105,7 @@
 	(fp_circle
 		(center -1.25 -1.27)
 		(end -1.22 -1.27)
-		(stroke
-			(width 0.06)
-			(type solid)
-		)
+		(stroke (width 0.06) (type solid))
 		(fill no)
 		(layer "F.SilkS")
 		(uuid "ed9d13a8-e62b-4e73-80ce-0e3af2d54641")
@@ -165,64 +113,24 @@
 	(fp_circle
 		(center -1.52 -0.7)
 		(end -1.42 -0.7)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
+		(stroke (width 0.2) (type solid))
 		(fill no)
 		(layer "Cmts.User")
 		(uuid "35a864eb-90c8-482a-8e48-0fd8675f24bd")
 	)
-	(fp_line
-		(start -1.25 -1.25)
-		(end 1.25 -1.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
+	(fp_rect
+		(start -1.8 -1.85)
+		(end 1.8 1.85)
+		(stroke (width 0.05) (type solid))
+		(fill no)
 		(layer "F.CrtYd")
-		(uuid "d589eee1-1aad-41b3-b4a3-e69fa824f967")
-	)
-	(fp_line
-		(start -1.25 1.25)
-		(end -1.25 -1.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "0bbcd28d-5041-434a-8fd0-a9602d9c7229")
-	)
-	(fp_line
-		(start 1.25 -1.25)
-		(end 1.25 1.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "42c7a5e5-2222-4296-a773-33ce11760251")
-	)
-	(fp_line
-		(start 1.25 1.25)
-		(end -1.25 1.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "2cc5c965-3974-488d-8e05-0bcfaa0e066f")
+		(uuid "09afe374-0025-4630-8151-12fd21931f34")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(uuid "ee6b50be-d63e-477e-a6fc-42c7a8d687e4")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(pad "1" smd custom
 		(at -1.2 -0.67)
@@ -236,8 +144,13 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.350342 0.072771) (xy 0.151841 -0.12573) (xy -0.350495 -0.12573) (xy -0.349758 0.125171) (xy -0.349758 0.125451)
-					(xy 0.350342 0.125451) (xy 0.350342 0.072771)
+					(xy 0.350342 0.072771)
+					(xy 0.151841 -0.12573)
+					(xy -0.350495 -0.12573)
+					(xy -0.349758 0.125171)
+					(xy -0.349758 0.125451)
+					(xy 0.350342 0.125451)
+					(xy 0.350342 0.072771)
 				)
 				(width 0.1)
 				(fill yes)
@@ -269,8 +182,12 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy -0.350393 0.125425) (xy 0.151943 0.125425) (xy 0.350444 -0.073076) (xy 0.350444 -0.125755)
-					(xy -0.349656 -0.125755) (xy -0.349656 -0.125476)
+					(xy -0.350393 0.125425)
+					(xy 0.151943 0.125425)
+					(xy 0.350444 -0.073076)
+					(xy 0.350444 -0.125755)
+					(xy -0.349656 -0.125755)
+					(xy -0.349656 -0.125476)
 				)
 				(width 0.1)
 				(fill yes)
@@ -290,8 +207,12 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy -0.125705 0.31402) (xy -0.125705 -0.188316) (xy 0.072796 -0.386817) (xy 0.125476 -0.386817)
-					(xy 0.125476 0.313284) (xy 0.125197 0.313284)
+					(xy -0.125705 0.31402)
+					(xy -0.125705 -0.188316)
+					(xy 0.072796 -0.386817)
+					(xy 0.125476 -0.386817)
+					(xy 0.125476 0.313284)
+					(xy 0.125197 0.313284)
 				)
 				(width 0.1)
 				(fill yes)
@@ -323,8 +244,12 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.125705 0.31402) (xy 0.125705 -0.188316) (xy -0.072796 -0.386817) (xy -0.125476 -0.386817)
-					(xy -0.125476 0.313284) (xy -0.125197 0.313284)
+					(xy 0.125705 0.31402)
+					(xy 0.125705 -0.188316)
+					(xy -0.072796 -0.386817)
+					(xy -0.125476 -0.386817)
+					(xy -0.125476 0.313284)
+					(xy -0.125197 0.313284)
 				)
 				(width 0.1)
 				(fill yes)
@@ -344,8 +269,12 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.350444 0.125425) (xy -0.151892 0.125425) (xy -0.350393 -0.073076) (xy -0.350393 -0.125755)
-					(xy 0.349707 -0.125755) (xy 0.349707 -0.125476)
+					(xy 0.350444 0.125425)
+					(xy -0.151892 0.125425)
+					(xy -0.350393 -0.073076)
+					(xy -0.350393 -0.125755)
+					(xy 0.349707 -0.125755)
+					(xy 0.349707 -0.125476)
 				)
 				(width 0.1)
 				(fill yes)
@@ -377,7 +306,11 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.350444 -0.125501) (xy -0.151892 -0.125501) (xy -0.350393 0.073) (xy -0.350393 0.125679) (xy 0.349707 0.125679)
+					(xy 0.350444 -0.125501)
+					(xy -0.151892 -0.125501)
+					(xy -0.350393 0.073)
+					(xy -0.350393 0.125679)
+					(xy 0.349707 0.125679)
 					(xy 0.349707 0.1254)
 				)
 				(width 0.1)
@@ -398,8 +331,13 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.125679 0.151841) (xy 0.125679 -0.350495) (xy -0.125222 -0.349758) (xy -0.125501 -0.349758)
-					(xy -0.125501 0.350342) (xy -0.072822 0.350342) (xy 0.125679 0.151841)
+					(xy 0.125679 0.151841)
+					(xy 0.125679 -0.350495)
+					(xy -0.125222 -0.349758)
+					(xy -0.125501 -0.349758)
+					(xy -0.125501 0.350342)
+					(xy -0.072822 0.350342)
+					(xy 0.125679 0.151841)
 				)
 				(width 0.1)
 				(fill yes)
@@ -431,8 +369,13 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0.125273 -0.349758) (xy -0.125628 -0.350495) (xy -0.125628 0.151841) (xy 0.072873 0.350342)
-					(xy 0.125552 0.350342) (xy 0.125552 -0.349758) (xy 0.125273 -0.349758)
+					(xy 0.125273 -0.349758)
+					(xy -0.125628 -0.350495)
+					(xy -0.125628 0.151841)
+					(xy 0.072873 0.350342)
+					(xy 0.125552 0.350342)
+					(xy 0.125552 -0.349758)
+					(xy 0.125273 -0.349758)
 				)
 				(width 0.1)
 				(fill yes)

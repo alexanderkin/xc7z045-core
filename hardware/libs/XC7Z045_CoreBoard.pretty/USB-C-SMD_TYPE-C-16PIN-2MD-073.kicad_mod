@@ -7,116 +7,76 @@
 		(at 0 -6.375 0)
 		(layer "F.SilkS")
 		(uuid "548109ad-36c0-464e-b117-38c6bbfc631e")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Value" "USB-C-SMD_TYPE-C-16PIN-2MD-073"
 		(at 0 6.375 0)
 		(layer "F.Fab")
 		(uuid "9171e468-fe22-4dce-a365-61f7de164fec")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "e1e45353-53f3-4baa-96ac-976e7aff58e8")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "Description" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "455e0529-e552-48af-928d-aeb805ad9893")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "LCSC Part" "C2765186"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "96e2a52f-0301-47ca-b4bb-42c87d76877f")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -4.5 1.39)
 		(end -4.5 -0.59)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(layer "F.SilkS")
 		(uuid "9207ae89-6aef-4e83-a594-12aba28c1a55")
 	)
 	(fp_line
 		(start -4.5 4.97)
 		(end -4.5 3.36)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(layer "F.SilkS")
 		(uuid "fa495726-8d7e-42a7-a52f-3fc4661a061e")
 	)
 	(fp_line
 		(start 4.5 4.97)
 		(end -4.5 4.97)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(layer "F.SilkS")
 		(uuid "5f3cb249-0a87-40b4-9da7-5829f180c958")
 	)
 	(fp_line
 		(start 4.57 1.4)
 		(end 4.57 -0.6)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(layer "F.SilkS")
 		(uuid "3243c32c-b81a-495d-9614-9ff3072ccb94")
 	)
 	(fp_line
 		(start 4.57 4.83)
 		(end 4.57 3.35)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(layer "F.SilkS")
 		(uuid "4d5afae9-9e5f-4ecb-829e-3618d43b11fb")
 	)
 	(fp_circle
 		(center -4.45 -2.65)
 		(end -4.42 -2.65)
-		(stroke
-			(width 0.06)
-			(type solid)
-		)
+		(stroke (width 0.06) (type solid))
 		(fill no)
 		(layer "F.SilkS")
 		(uuid "e57a79a5-ca8f-492c-a0b7-8db764c8ced7")
@@ -124,10 +84,7 @@
 	(fp_circle
 		(center -2.89 -1.3)
 		(end -2.76 -1.3)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(fill no)
 		(layer "Cmts.User")
 		(uuid "2d7244fb-8f71-422a-888b-8fc61b6a01bd")
@@ -135,79 +92,37 @@
 	(fp_circle
 		(center 2.89 -1.3)
 		(end 3.02 -1.3)
-		(stroke
-			(width 0.25)
-			(type solid)
-		)
+		(stroke (width 0.25) (type solid))
 		(fill no)
 		(layer "Cmts.User")
 		(uuid "189795f0-ca3b-4fb2-a4d8-5d90a629a48d")
 	)
-	(fp_line
-		(start -4.45 -2.35)
-		(end 4.45 -2.35)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
+	(fp_rect
+		(start -5.2 -3.2)
+		(end 5.2 5.25)
+		(stroke (width 0.05) (type solid))
+		(fill no)
 		(layer "F.CrtYd")
-		(uuid "762c27c4-45d6-47bc-8546-b269ffe6c5cc")
-	)
-	(fp_line
-		(start -4.45 5)
-		(end -4.45 -2.35)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "966813ba-a2fc-48e4-9c6f-dfb2a9709f10")
-	)
-	(fp_line
-		(start 4.45 -2.35)
-		(end 4.45 5)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "59563a9f-763b-4620-a9e0-da1655a005a2")
-	)
-	(fp_line
-		(start 4.45 5)
-		(end -4.45 5)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "0f4196ab-640f-4644-9d98-968084bd0b1d")
+		(uuid "d00da631-e247-4eea-b677-76ba14b2a222")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(uuid "29b3f97a-d8a3-4469-9d54-4c7a7a51d741")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(pad "" thru_hole circle
+	(pad "" np_thru_hole circle
 		(at -2.89 -1.3)
 		(size 0.7 0.7)
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
 		(uuid "78799d14-da46-4674-8dc1-d550b8053bd0")
 	)
-	(pad "" thru_hole circle
+	(pad "" np_thru_hole circle
 		(at 2.89 -1.3)
 		(size 0.7 0.7)
 		(drill 0.7)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
 		(uuid "f2595b66-cb2e-47d7-9b40-aa560db27675")
 	)
 	(pad "13" thru_hole oval

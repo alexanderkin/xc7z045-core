@@ -8,55 +8,34 @@
 		(at 0 -3.2 0)
 		(layer "F.SilkS")
 		(uuid "40b5cfa9-5b81-424e-8765-26da6bf8a6f1")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Value" "TI_DRR_WSON-12_3x3mm"
 		(at 0 3.2 0)
 		(layer "F.Fab")
 		(uuid "4fbff638-69b1-43db-b7fa-11db1c43fa3b")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "13ede33b-9dbb-4bad-8812-bae20b93cd7f")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "Description" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "e17bbcb5-2c76-45dd-afd7-897f77daae3b")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_circle
 		(center -2 -2)
 		(end -1.8 -2)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
+		(stroke (width 0.2) (type solid))
 		(fill yes)
 		(layer "F.SilkS")
 		(uuid "0cfb2ef7-1ed7-4aa9-b8d6-11c67db87ec5")
@@ -64,10 +43,7 @@
 	(fp_rect
 		(start -2 -2)
 		(end 2 2)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
+		(stroke (width 0.05) (type solid))
 		(fill no)
 		(layer "F.CrtYd")
 		(uuid "101a5e75-0bed-4bae-83b8-c65886af3c1c")
@@ -75,10 +51,7 @@
 	(fp_rect
 		(start -1.5 -1.5)
 		(end 1.5 1.5)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
+		(stroke (width 0.12) (type solid))
 		(fill no)
 		(layer "F.Fab")
 		(uuid "4efa5e2b-99f1-421a-95a4-d5c0f5d1b9df")
@@ -170,8 +143,36 @@
 	(pad "13" smd rect
 		(at 0 0)
 		(size 1.3 2.5)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "de9333c3-6e6c-4992-b140-8797239bc1da")
+	)
+	(pad "" smd roundrect
+		(at -0.32 -0.62)
+		(size 0.48 1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "7565ae96-62ac-447e-9bdc-28e55437d273")
+	)
+	(pad "" smd roundrect
+		(at -0.32 0.62)
+		(size 0.48 1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "0b874d5f-d8c2-4e85-aeb0-29786940e889")
+	)
+	(pad "" smd roundrect
+		(at 0.32 -0.62)
+		(size 0.48 1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "78dd4ca1-6a28-40b5-97c1-55b939e8daf4")
+	)
+	(pad "" smd roundrect
+		(at 0.32 0.62)
+		(size 0.48 1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "8726c289-41fb-479d-8d34-080417e6ef40")
 	)
 	(embedded_fonts no)
 )

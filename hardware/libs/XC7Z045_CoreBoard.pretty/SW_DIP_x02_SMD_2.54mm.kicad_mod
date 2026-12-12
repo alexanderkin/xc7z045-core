@@ -8,77 +8,50 @@
 		(at 0 -4.8 0)
 		(layer "F.SilkS")
 		(uuid "655f6710-80bd-4d8a-93d5-337366df1c53")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Value" "SW_DIP_x02_SMD_2.54mm"
 		(at 0 4.8 0)
 		(layer "F.Fab")
 		(uuid "3c5c97d3-0799-46c5-8edf-4863510e0e43")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
+		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "540e6316-08f8-4dad-89b9-c1a8e6557fd3")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(property "Description" ""
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "6b626722-155f-4fc0-a3a4-b400368ce7d8")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
+		(effects (font (size 1.27 1.27)))
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_circle
 		(center -3.85 -3.6)
 		(end -3.65 -3.6)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
+		(stroke (width 0.2) (type solid))
 		(fill yes)
 		(layer "F.SilkS")
 		(uuid "469bb254-f63c-4e61-8998-ed9436daa2ea")
 	)
 	(fp_rect
-		(start -3.85 -3.6)
-		(end 3.85 3.6)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
+		(start -5.05 -3.6)
+		(end 5.05 3.6)
+		(stroke (width 0.05) (type solid))
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "378964f6-711d-4231-8002-a893ec97df53")
+		(uuid "dfc4c424-2b45-4069-86f0-bb8d11010111")
 	)
 	(fp_rect
 		(start -3.35 -3.1)
 		(end 3.35 3.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
+		(stroke (width 0.12) (type solid))
 		(fill no)
 		(layer "F.Fab")
 		(uuid "b946737d-d853-47b0-98e5-0ec62aa9ca35")
