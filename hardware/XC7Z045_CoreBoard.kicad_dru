@@ -35,9 +35,9 @@
     (condition "A.NetClass == 'GTX_100R' && B.NetClass == 'GTX_100R' && A.Type == 'Track' && B.Type == 'Track' && !A.isCoupledDiffPair(B)")
 )
 
-# 5. DDR3-1600 Anti-Crosstalk Spacing (Tracks outside BGA/FBGA fanout area)
+# 5. DDR3-1600 Anti-Crosstalk Spacing (12L S1000-2M H=0.09mm -> 0.15mm = 1.67H, NEXT < -34dB per UG586)
 (rule "DDR3_Track_Spacing"
-    (constraint clearance (min 0.20mm))
+    (constraint clearance (min 0.15mm))
     (condition "(A.NetClass == 'DDR3_SE_50R' || A.NetClass == 'DDR3_DIFF_100R') && (B.NetClass == 'DDR3_SE_50R' || B.NetClass == 'DDR3_DIFF_100R') && A.Type == 'Track' && B.Type == 'Track' && !A.isCoupledDiffPair(B)")
 )
 
