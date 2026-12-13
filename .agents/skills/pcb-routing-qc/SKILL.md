@@ -24,12 +24,12 @@ After making any modification to the PCB, run the unified audit script with KiCa
 ## Checked Quality Gates (All Must Be `0` Violations)
 
 1. **KiCad 10 DRC (`--drc`)**: `0` error-severity violations (`kicad-cli pcb drc --severity-error`).
-2. **Via Spacing & Cleanliness**: `0` overlapping/close same-net vias (`< 0.50 mm`), `0` diff-net close drills (`< 0.25 mm` drill wall), `0` dead single-layer signal vias, `0` floating `0`-layer orphan vias.
-3. **Duplicates & Overlaps**: `0` exact/near-duplicate tracks, `0` genuine same-net crossings/overlaps/`0°` fold-backs, `0` redundant same-layer signal cycles.
+2. **Via Size, Spacing & Cleanliness**: `0` vias smaller than `0.20 / 0.40 mm` (`drill >= 0.20 mm`, `pad >= 0.40 mm`), `0` overlapping/close same-net vias (`< 0.50 mm`), `0` diff-net close drills (`< 0.25 mm` drill wall), `0` dead single-layer signal vias, `0` floating `0`-layer orphan vias.
+3. **Duplicates, Overlaps & Dangling Stubs**: `0` exact/near-duplicate tracks, `0` genuine same-net crossings/overlaps/`0°` fold-backs, `0` redundant same-layer signal cycles, `0` dangling dead-end stubs (`残线 = 0`).
 4. **Pad-Center Termination**: `100%` of connected pads terminate within `<= 0.015 mm` of pad center (`0` off-center edge-grazing tracks).
 5. **Track Width Continuity**: `0` mid-run shared-vertex width jumps, `0` near-endpoint (`<= 0.25 mm`) mismatches, `0` same-pad mismatches; only high-current trunk nets (`GND`, `VBUS_SYS`, `+1.0V_INT`) may hold multi-island width tiers.
 6. **Angle & Topology Discipline**:
-   - `0` non-octilinear segments (`100%` of segments MUST be `0° / 45° / 90° / 135°` — `120°` Y-tees and off-angle traces are strictly forbidden).
+   - `0` non-octilinear straight segments (`100%` of straight `PCB_TRACK` segments MUST be `0° / 45° / 90° / 135°` — `120°` Y-tees and off-angle lines are strictly forbidden; smooth tangent-continuous `PCB_ARC` curves are permitted for serpentine length matching).
    - `0` bare free-space `90°` right-angle bends (`88.5°..91.5°`).
    - `0` free-space acute bends (`< 88.5°`).
    - `0` un-gusseted free-space 3+-way acute or `90°` junctions (every unavoidable free-space T / 45°-Y `90°` inner corner MUST carry a compact solid `45°`/octilinear triangular gusset with `d <= 1.70 × w` at uniform width `w`).
@@ -40,7 +40,7 @@ After making any modification to the PCB, run the unified audit script with KiCa
 `audit_pcb_qc.py` also automatically reports three high-speed / DFM metrics on every run:
 - **`[8]` True Signal Connectivity**: Exact union-find completion rate across all non-plane `>=2`-pin signal nets (`GTX`, `DDR3`, `ETH/USB`, `BTB_IO`, `OTHER`), avoiding KiCad CLI DRC's 500-item `unconnected_items` truncation cap.
 - **`[9]` Plan A Non-BGA VIPPO Audit**: Separates free-standing vias, BGA VIPPOs (`U1`, `U701/702/801/802`, `U502` — free on JLCPCB 12L), and non-BGA SMD pad-touching vias (keep non-BGA VIPPO minimized to prevent solder wicking).
-- **`[10]` High-Speed Differential-Pair Skew Audit**: Intra-pair skew pass counts for GTX 12.5 Gbps (`<= 0.15 mm`), DDR3L CLK/DQS (`<= 0.15 mm`), PHY_MDI/USB (`<= 0.25 mm`), and BTB FPGA Diff (`<= 0.50 mm`), using strictly `135°`-mitered (`0` bare `90°`) meanders.
+- **`[10]` High-Speed Differential-Pair Skew Audit**: Intra-pair skew pass counts (including native `PCB_ARC` lengths) for GTX 12.5 Gbps (`<= 0.15 mm`), DDR3L CLK/DQS (`<= 0.15 mm`), PHY_MDI/USB (`<= 0.25 mm`), and BTB FPGA Diff (`<= 0.50 mm`), using smooth `PCB_ARC` or `135°`-mitered (`0` bare `90°`) meanders.
 
 ## Remediation Guidelines
 

@@ -141,6 +141,7 @@ def run_audit(pcb_path, run_drc=False):
     pcb_dir = os.path.dirname(os.path.abspath(pcb_path))
     items = list(board.GetTracks())
     tracks = [t for t in items if t.GetClass() == "PCB_TRACK"]
+    arcs = [t for t in items if t.GetClass() == "PCB_ARC"]
     vias = [t for t in items if t.GetClass() == "PCB_VIA"]
     footprints = list(board.GetFootprints())
 
@@ -159,6 +160,7 @@ def run_audit(pcb_path, run_drc=False):
         )
         for v in vias
     ]
+    small_vias = sum(1 for _, _, _, d, h in v_data if d < 0.399 or h < 0.199)
     same_overlap, same_close, diff_drill = 0, 0, 0
     for i in range(len(v_data)):
         n1, x1, y1, d1, h1 = v_data[i]
@@ -176,9 +178,14 @@ def run_audit(pcb_path, run_drc=False):
                 if dist - (h1 + h2) * 0.5 < 0.25:
                     diff_drill += 1
 
-    print(f"[1] VIAS (total={len(vias)}): same_overlap(<0.40)={same_overlap}, same_close(0.40..0.50)={same_close}, diff_drill(<0.25)={diff_drill}")
-    if same_overlap or same_close or diff_drill:
-        failures.append(f"Via spacing violations: overlap={same_overlap}, close={same_close}, diff_drill={diff_drill}")
+    print(
+        f"[1] VIAS (total={len(vias)}): small(<0.20/0.40)={small_vias}, "
+        f"same_overlap(<0.40)={same_overlap}, same_close(0.40..0.50)={same_close}, diff_drill(<0.25)={diff_drill}"
+    )
+    if small_vias or same_overlap or same_close or diff_drill:
+        failures.append(
+            f"Via violations: small(<0.20/0.40)={small_vias}, overlap={same_overlap}, close={same_close}, diff_drill={diff_drill}"
+        )
 
     # Dead/orphan via check (0-layer floating vias or <=1-layer signal vias)
     plane_nets = {
@@ -190,6 +197,19 @@ def run_audit(pcb_path, run_drc=False):
     tr_by_net_v = defaultdict(list)
     for tr in tracks:
         tr_by_net_v[tr.GetNetname()].append((tr.GetLayer(), (to_mm(tr.GetStart().x), to_mm(tr.GetStart().y)), (to_mm(tr.GetEnd().x), to_mm(tr.GetEnd().y))))
+    nl_arcs = defaultdict(list)
+    for idx, arc in enumerate(arcs):
+        p1 = (to_mm(arc.GetStart().x), to_mm(arc.GetStart().y))
+        pm = (to_mm(arc.GetMid().x), to_mm(arc.GetMid().y))
+        p2 = (to_mm(arc.GetEnd().x), to_mm(arc.GetEnd().y))
+        net = arc.GetNetname()
+        lay = arc.GetLayer()
+        w = to_mm(arc.GetWidth())
+        alen = to_mm(arc.GetLength())
+        nl_arcs[(net, lay)].append((idx, p1, pm, p2, w, alen))
+        # Two chords preserve exact endpoint & midpoint connectivity for via/union-find checks
+        tr_by_net_v[net].append((lay, p1, pm))
+        tr_by_net_v[net].append((lay, pm, p2))
     pads_by_net_v = defaultdict(list)
     for fp in footprints:
         for p in fp.Pads():
@@ -312,13 +332,79 @@ def run_audit(pcb_path, run_drc=False):
                 break
             parent[r1] = r2
 
-    print(f"[2] TRACKS (total={len(tracks)}, solid_gussets={len(gusset_ids)}): duplicates={dup_cnt}, genuine_overlaps={len(genuine_overlaps)}, 0deg_foldbacks={len(foldbacks)}, signal_cycles={len(cycle_nets)}")
-    if dup_cnt or genuine_overlaps or foldbacks or cycle_nets:
-        failures.append(f"Track topology defects: dup={dup_cnt}, overlap={len(genuine_overlaps)}, foldback={len(foldbacks)}, cycles={len(cycle_nets)}")
+    # Dangling dead-end stub check (any straight/arc endpoint not on a pad, via, or another same-net same-layer track/arc)
+    pad_boxes_nl = defaultdict(list)
+    for fp in footprints:
+        for p in fp.Pads():
+            nn = p.GetNetname()
+            if not nn:
+                continue
+            bb = p.GetBoundingBox()
+            box = (to_mm(bb.GetLeft()), to_mm(bb.GetTop()), to_mm(bb.GetRight()), to_mm(bb.GetBottom()))
+            for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+                if p.IsOnLayer(lay):
+                    pad_boxes_nl[(nn, lay)].append(box)
+    vias_by_net_stub = defaultdict(list)
+    for nn, vx, vy, vd, _ in v_data:
+        vias_by_net_stub[nn].append((vx, vy, vd * 0.5))
+
+    dangling_stubs = []
+    all_nl_keys = set(nl_segs.keys()) | set(nl_arcs.keys())
+    for net, lay in all_nl_keys:
+        segs_nl = nl_segs.get((net, lay), ())
+        arcs_nl = nl_arcs.get((net, lay), ())
+        pboxes = pad_boxes_nl.get((net, lay), ())
+        vlist_n = vias_by_net_stub.get(net, ())
+
+        def _is_terminated(pt, skip_seg_idx=-1, skip_arc_idx=-1):
+            px, py = pt
+            for x0, y0, x1, y1 in pboxes:
+                if x0 - 0.06 <= px <= x1 + 0.06 and y0 - 0.06 <= py <= y1 + 0.06:
+                    return True
+            for vx, vy, vr in vlist_n:
+                if math.hypot(px - vx, py - vy) <= vr + 0.06:
+                    return True
+            for s_idx, a1, a2, _ in segs_nl:
+                if s_idx == skip_seg_idx:
+                    continue
+                if pt_seg_dist(px, py, a1, a2) <= 0.035:
+                    return True
+            for a_idx, ap1, _, ap2, _, _ in arcs_nl:
+                if a_idx == skip_arc_idx:
+                    continue
+                if math.hypot(px - ap1[0], py - ap1[1]) <= 0.035 or math.hypot(px - ap2[0], py - ap2[1]) <= 0.035:
+                    return True
+            return False
+
+        for s_idx, a1, a2, _ in segs_nl:
+            if s_idx in gusset_ids:
+                continue
+            if not _is_terminated(a1, skip_seg_idx=s_idx):
+                dangling_stubs.append((net, board.GetLayerName(lay), pt_key(a1)))
+            if not _is_terminated(a2, skip_seg_idx=s_idx):
+                dangling_stubs.append((net, board.GetLayerName(lay), pt_key(a2)))
+        for a_idx, ap1, _, ap2, _, _ in arcs_nl:
+            if not _is_terminated(ap1, skip_arc_idx=a_idx):
+                dangling_stubs.append((net, board.GetLayerName(lay), pt_key(ap1)))
+            if not _is_terminated(ap2, skip_arc_idx=a_idx):
+                dangling_stubs.append((net, board.GetLayerName(lay), pt_key(ap2)))
+
+    print(
+        f"[2] TRACKS (total={len(tracks)}, arcs={len(arcs)}, solid_gussets={len(gusset_ids)}): "
+        f"duplicates={dup_cnt}, genuine_overlaps={len(genuine_overlaps)}, 0deg_foldbacks={len(foldbacks)}, "
+        f"signal_cycles={len(cycle_nets)}, dangling_stubs={len(dangling_stubs)}"
+    )
+    if dup_cnt or genuine_overlaps or foldbacks or cycle_nets or dangling_stubs:
+        failures.append(
+            f"Track topology defects: dup={dup_cnt}, overlap={len(genuine_overlaps)}, "
+            f"foldback={len(foldbacks)}, cycles={len(cycle_nets)}, dangling_stubs={len(dangling_stubs)}"
+        )
         for x in genuine_overlaps[:5]:
             print("    OVERLAP:", x)
         for x in foldbacks[:5]:
             print("    FOLDBACK:", x)
+        for x in dangling_stubs[:5]:
+            print("    DANGLING_STUB:", x)
 
     # ------------------------------------------------------------------
     # 5. PAD-CENTER TERMINATION AUDIT (grouped by footprint + pad number)
@@ -384,7 +470,10 @@ def run_audit(pcb_path, run_drc=False):
     mid_jumps = 0
     near_jumps = 0
     pad_jumps = 0
-    for (net, lay), lst in nl_segs.items():
+    for (net, lay) in all_nl_keys:
+        lst = list(nl_segs.get((net, lay), ()))
+        for a_idx, ap1, _, ap2, aw, _ in nl_arcs.get((net, lay), ()):
+            lst.append((-(a_idx + 1), ap1, ap2, aw))
         vmap = defaultdict(set)
         for _, a1, a2, w in lst:
             wr = round(w, 4)
@@ -508,7 +597,7 @@ def run_audit(pcb_path, run_drc=False):
                             gusseted_t_nodes += 1
 
     print(
-        f"[5] ANGLES & BENDS: non_octilinear={crooked}, gusseted_T/Y_nodes={gusseted_t_nodes}, "
+        f"[5] ANGLES & BENDS: non_octilinear={crooked}, smooth_arcs={len(arcs)}, gusseted_T/Y_nodes={gusseted_t_nodes}, "
         f"free_acute(2w/3w)={free_2_acute}/{free_3_acute}, bare_90deg(2w/3w)={free_2_right}/{free_3_bare_right}"
     )
     if crooked or free_2_acute or free_2_right or free_3_acute or free_3_bare_right:
@@ -694,6 +783,9 @@ def run_audit(pcb_path, run_drc=False):
     for (net, _), lst in nl_segs.items():
         for idx, a1, a2, _ in lst:
             net_len[net] += math.hypot(a2[0] - a1[0], a2[1] - a1[1])
+    for (net, _), alst in nl_arcs.items():
+        for _, _, _, _, _, alen in alst:
+            net_len[net] += alen
 
     def _pair_stats(pairs, tol):
         ok, tot, mx = 0, 0, 0.0
@@ -737,6 +829,89 @@ def run_audit(pcb_path, run_drc=False):
         f"DDR3_CLK/DQS(<=0.15)={d_ok}/{d_t} (max={d_mx:.2f}mm), "
         f"ETH/USB(<=0.25)={e_ok}/{e_t} (max={e_mx:.2f}mm), "
         f"BTB(<=0.50)={b_ok}/{b_t} (max={b_mx:.2f}mm)"
+    )
+
+    # ------------------------------------------------------------------
+    # 11. ROUTING AESTHETICS & HIGH-SPEED SI BENCHMARK (vs Antmicro FFG900)
+    # ------------------------------------------------------------------
+    hv_len, d45_len = 0.0, 0.0
+    sig_bends_list = []
+    sig_segs_by_net = defaultdict(list)
+    for (net, lay), lst in nl_segs.items():
+        if net in plane_nets or any(net.startswith(p) for p in pwr_prefixes):
+            continue
+        for idx, a1, a2, w in lst:
+            if idx in gusset_ids:
+                continue
+            L = math.hypot(a2[0] - a1[0], a2[1] - a1[1])
+            if L < 1e-4:
+                continue
+            ang = (math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0])) + 360.0) % 180.0
+            if ang <= 2.0 or ang >= 178.0 or 88.0 <= ang <= 92.0:
+                hv_len += L
+            else:
+                d45_len += L
+            sig_segs_by_net[net].append((lay, a1, a2, L))
+    for net, sl in sig_segs_by_net.items():
+        if len(sl) < 2:
+            continue
+        v_angs = defaultdict(list)
+        for lay, a1, a2, L in sl:
+            if L < 0.05:
+                continue
+            ang = math.degrees(math.atan2(a2[1] - a1[1], a2[0] - a1[0]))
+            v_angs[(lay, round(a1[0], 2), round(a1[1], 2))].append(ang)
+            v_angs[(lay, round(a2[0], 2), round(a2[1], 2))].append((ang + 180.0) % 360.0 - 180.0)
+        bends = 0
+        for angs in v_angs.values():
+            if len(angs) == 2:
+                da = abs(angs[0] - angs[1]) % 360.0
+                if da > 180.0:
+                    da = 360.0 - da
+                if da < 175.0:
+                    bends += 1
+        sig_bends_list.append(bends)
+    med_bends = sorted(sig_bends_list)[len(sig_bends_list) // 2] if sig_bends_list else 0
+    diag_pct = 100.0 * d45_len / max(1e-6, hv_len + d45_len)
+
+    def _pair_coupling(pairs):
+        sl_arr, cp_arr = [], []
+        for p, n in pairs:
+            if p not in routed_sig_set or n not in routed_sig_set:
+                continue
+            ps = sig_segs_by_net.get(p, ())
+            ns = sig_segs_by_net.get(n, ())
+            ptot = sum(s[3] for s in ps)
+            if ptot < 2.0:
+                continue
+            n_by_l = defaultdict(list)
+            for s in ns:
+                n_by_l[s[0]].append(s)
+            sl_l, cp_l = 0.0, 0.0
+            for lay, a1, a2, L in ps:
+                if lay not in n_by_l:
+                    continue
+                sl_l += L
+                mx, my = (a1[0] + a2[0]) * 0.5, (a1[1] + a2[1]) * 0.5
+                bd = 999.0
+                for _, b1, b2, _ in n_by_l[lay]:
+                    d = pt_seg_dist(mx, my, b1, b2)
+                    if d < bd:
+                        bd = d
+                if bd <= 0.45:
+                    cp_l += L
+            sl_arr.append(100.0 * sl_l / ptot)
+            cp_arr.append(100.0 * cp_l / ptot)
+        if not sl_arr:
+            return 0, 0.0, 0.0
+        return len(sl_arr), sum(sl_arr) / len(sl_arr), sum(cp_arr) / len(cp_arr)
+
+    gn, gsl, gcp = _pair_coupling(gtx_p)
+    dn, dsl, dcp = _pair_coupling(ddr_p)
+    bn, bsl, bcp = _pair_coupling(btb_p)
+    print(
+        f"[11] AESTHETICS & COUPLING: H/V={100.0-diag_pct:.1f}% (45deg={diag_pct:.1f}%), median_bends={med_bends}, "
+        f"GTX_coup({gn})={gcp:.1f}%[sl={gsl:.1f}%], DDR_coup({dn})={dcp:.1f}%[sl={dsl:.1f}%], BTB_coup({bn})={bcp:.1f}%[sl={bsl:.1f}%]"
     )
 
     print("\n" + "=" * 68)
